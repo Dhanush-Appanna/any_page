@@ -1,0 +1,218 @@
+{
+  "title": "The Food Chain",
+  "subject": "Biology",
+  "language": "en",
+  "readingLevel": "Grade 5",
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "text": "The Food Chain",
+      "spoken": ""
+    },
+    {
+      "id": "b2",
+      "type": "paragraph",
+      "text": "Every living thing needs energy. Plants make their own energy from sunlight. Animals get energy by eating plants or other animals.",
+      "spoken": ""
+    },
+    {
+      "id": "b3",
+      "type": "paragraph",
+      "text": "A food chain shows who eats whom. The arrows point in the direction the energy moves.",
+      "spoken": ""
+    },
+    {
+      "id": "b4",
+      "type": "figure",
+      "text": "Figure 1: A grassland food chain",
+      "spoken": "",
+      "figureId": "f1"
+    },
+    {
+      "id": "b5",
+      "type": "paragraph",
+      "text": "Grass is a producer because it makes its own food. The grasshopper, frog, and snake are consumers because they eat other living things.",
+      "spoken": ""
+    },
+    {
+      "id": "b6",
+      "type": "list",
+      "text": "Producers make their own food.\nConsumers eat plants or animals.\nDecomposers break down dead plants and animals.",
+      "spoken": "Three points. Producers make their own food. Consumers eat plants or animals. Decomposers break down dead plants and animals."
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "food-chain",
+      "title": "A grassland food chain",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Grass"
+        },
+        {
+          "id": "n2",
+          "label": "Grasshopper"
+        },
+        {
+          "id": "n3",
+          "label": "Frog"
+        },
+        {
+          "id": "n4",
+          "label": "Snake"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "is eaten by"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "is eaten by"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "is eaten by"
+        }
+      ],
+      "spokenDescription": "A food chain diagram with four steps, from left to right. Grass is eaten by the grasshopper. The grasshopper is eaten by the frog. The frog is eaten by the snake. The snake is at the top of this chain.",
+      "altText": "Food chain: grass to grasshopper to frog to snake.",
+      "confidence": 0.98
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Food chain",
+      "definition": "A line that shows who eats whom.",
+      "emoji": "🔗"
+    },
+    {
+      "term": "Producer",
+      "definition": "A living thing, like grass, that makes its own food from sunlight.",
+      "emoji": "🌱"
+    },
+    {
+      "term": "Consumer",
+      "definition": "An animal that gets energy by eating other living things.",
+      "emoji": "🦗"
+    },
+    {
+      "term": "Decomposer",
+      "definition": "A living thing that breaks down dead plants and animals.",
+      "emoji": "🍄"
+    },
+    {
+      "term": "Energy",
+      "definition": "The power living things need to grow and move.",
+      "emoji": "⚡"
+    }
+  ],
+  "summary": [
+    "A food chain shows how energy moves when animals eat.",
+    "Grass is the producer; grasshopper, frog and snake are consumers.",
+    "Decomposers break down what is dead."
+  ],
+  "plainLanguage": "All living things need energy. Plants make energy from the sun. Animals eat plants or other animals to get energy. A food chain shows who eats who. In this chain, the grasshopper eats grass. The frog eats the grasshopper. The snake eats the frog.",
+  "quiz": [
+    {
+      "question": "What eats the frog?",
+      "options": [
+        "The grasshopper",
+        "The snake",
+        "The grass",
+        "Nothing"
+      ],
+      "correctIndex": 1,
+      "hint": "Look at the end of the chain.",
+      "explanation": "The frog is eaten by the snake."
+    },
+    {
+      "question": "Which one is the producer?",
+      "options": [
+        "Grass",
+        "Frog",
+        "Snake",
+        "Grasshopper"
+      ],
+      "correctIndex": 0,
+      "hint": "It makes its own food from sunlight.",
+      "explanation": "Grass makes its own food, so it is the producer."
+    },
+    {
+      "question": "What does the grasshopper eat?",
+      "options": [
+        "Frogs",
+        "Snakes",
+        "Grass",
+        "Other grasshoppers"
+      ],
+      "correctIndex": 2,
+      "hint": "It is the first arrow of the chain.",
+      "explanation": "The grasshopper eats grass."
+    },
+    {
+      "question": "What do the arrows in a food chain show?",
+      "options": [
+        "Where animals sleep",
+        "How fast animals run",
+        "Which way energy moves",
+        "How big animals are"
+      ],
+      "correctIndex": 2,
+      "hint": "Think about what living things get from food.",
+      "explanation": "The arrows point in the direction the energy moves."
+    },
+    {
+      "question": "What do decomposers do?",
+      "options": [
+        "Make food from sunlight",
+        "Break down dead things",
+        "Eat only grass",
+        "Hunt snakes"
+      ],
+      "correctIndex": 1,
+      "hint": "They clean up.",
+      "explanation": "Decomposers break down dead plants and animals."
+    }
+  ],
+  "warnings": [],
+  "faq": [
+    {
+      "question": "What eats the frog?",
+      "answer": "The snake. From the diagram: the frog is eaten by the snake."
+    },
+    {
+      "question": "What does the grasshopper eat?",
+      "answer": "The grasshopper eats grass."
+    },
+    {
+      "question": "What is the producer?",
+      "answer": "Grass is the producer, because it makes its own food from sunlight."
+    },
+    {
+      "question": "What do the arrows mean?",
+      "answer": "The arrows show which way the energy moves when one living thing eats another."
+    },
+    {
+      "question": "What do decomposers do?",
+      "answer": "Decomposers break down dead plants and animals."
+    }
+  ],
+  "figurative": [
+    {
+      "phrase": "food chain",
+      "meaning": "It is not a real chain. It is a way of showing who eats whom, one after another."
+    },
+    {
+      "phrase": "at the top",
+      "meaning": "This does not mean up high. It means nothing in this chain eats the snake."
+    }
+  ]
+}

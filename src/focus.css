@@ -1,0 +1,271 @@
+/* ---------- FOCUS lens + reading tints + calm mode ---------- */
+/* Background tints apply to the light lenses (Read and Focus). */
+body[data-lens='read'][data-tint='cream'],
+body[data-lens='focus'][data-tint='cream'] {
+  --bg: #fbf3dc;
+  --panel: #fffaea;
+}
+body[data-lens='read'][data-tint='blue'],
+body[data-lens='focus'][data-tint='blue'] {
+  --bg: #e3f0fb;
+  --panel: #f1f8fe;
+}
+body[data-lens='read'][data-tint='green'],
+body[data-lens='focus'][data-tint='green'] {
+  --bg: #e4f4e6;
+  --panel: #f2fbf3;
+}
+body[data-lens='read'][data-tint='rose'],
+body[data-lens='focus'][data-tint='rose'] {
+  --bg: #fbe8ec;
+  --panel: #fff4f6;
+}
+
+/* Calm mode: softer colours, no motion, no flashes. */
+body[data-calm='on'] {
+  /* a muted blue that still keeps 4.5:1 for text: white on this, and this on white */
+  --accent: #3f6a9c;
+  --accent-ink: #ffffff;
+}
+body[data-calm='on'][data-lens='listen'],
+body[data-calm='on'][data-lens='tap'] {
+  --bg: #1c2430;
+  --panel: #252f3d;
+  --panel-2: #2f3b4c;
+  /* on the dark calm surfaces a lighter blue with dark text keeps 4.5:1 */
+  --accent: #86a9d4;
+  --accent-ink: #0d1a2b;
+}
+body[data-calm='on'] *,
+body[data-calm='on'] *::before,
+body[data-calm='on'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+}
+body[data-calm='on'] .cm-node,
+body[data-calm='on'] .cm-edge {
+  opacity: 1;
+}
+body[data-calm='on'] .edge-flash {
+  display: none;
+}
+.focus {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+}
+.focus.dyslexia {
+  font-family: Verdana, 'Trebuchet MS', 'Comic Sans MS', sans-serif;
+  letter-spacing: 0.06em;
+  word-spacing: 0.18em;
+}
+.focus-tools summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.5rem 0;
+  color: var(--muted);
+}
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+.select-btn select {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+.select-btn select option {
+  color: #000;
+}
+.focus-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.focus-progress {
+  flex: 1;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  overflow: hidden;
+}
+.focus-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+.step-count {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+.focus-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.6rem 1.4rem;
+  border-radius: 28px;
+  background: var(--panel);
+  border: 2px solid var(--panel-2);
+  min-height: 34dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.focus-title {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 1rem;
+}
+.focus-text {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.85;
+}
+.focus.dyslexia .focus-text {
+  line-height: 2.1;
+}
+.focus-list {
+  padding-left: 1.3em;
+}
+.focus-list li {
+  margin: 0.35em 0;
+}
+.ra-word {
+  border-radius: 6px;
+  padding: 0 2px;
+}
+.ra-on {
+  background: #ffd84d;
+  color: #1a1300;
+}
+.ruler {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 52px;
+  pointer-events: none;
+  border-top: 2px solid rgba(0, 0, 0, 0.25);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0 0 100vmax rgba(20, 30, 50, 0.32);
+}
+.term-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pill {
+  min-height: 48px;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--panel-2);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pill[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.callout {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
+  font-size: 1.1rem;
+}
+.helpers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.focus-nav {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.8rem;
+  margin-top: auto;
+}
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  border-radius: 20px;
+  background: var(--panel);
+  max-height: 40dvh;
+  overflow: auto;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.3rem 0.8rem;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.step.now {
+  background: var(--panel-2);
+  font-weight: 700;
+}
+.break-note {
+  padding: 1rem;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--good) 16%, var(--panel));
+}
+.break-note p {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+}
+.finish {
+  text-align: center;
+  align-items: center;
+}
+
+/* Focus polish: cards float a little, tools match the new buttons. */
+.focus-card {
+  box-shadow: var(--shadow-1);
+  border-color: var(--line);
+}
+.focus-top .btn {
+  min-height: 46px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.95rem;
+}
+.tool-row .btn,
+.helpers .btn {
+  min-height: 48px;
+  padding: 0.3rem 0.95rem;
+  font-size: 0.97rem;
+}
+.focus-tools {
+  border-radius: var(--r-md);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 0 0.9rem;
+}
+.focus-tools[open] {
+  padding-bottom: 0.4rem;
+}
+.focus-tools summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}

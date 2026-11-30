@@ -1,0 +1,150 @@
+import type { LessonSrc } from '../build'
+
+export const LANGUAGE_LESSONS: LessonSrc[] = [
+  {
+    id: 'english-tenses',
+    subject: 'English',
+    title: 'Tenses: When Does It Happen?',
+    level: 'Class 6',
+    band: 'middle',
+    blocks: [
+      ['h', 'Tenses: When Does It Happen?'],
+      ['p', 'A tense is the form of a verb that tells us when something happens. The three main tenses are the past, the present and the future.'],
+      ['fig', 'tense', 'Figure 1: Past, present and future'],
+      ['list', ['Present: I walk to school every day. It happens now or happens regularly.', 'Past: I walked to school yesterday. It has already happened.', 'Future: I will walk to school tomorrow. It has not happened yet.']],
+      ['h', 'Making the simple past'],
+      ['p', 'Most regular verbs add -ed to make the simple past. For example, play becomes played, and jump becomes jumped. If the verb already ends in e, we add only d: like becomes liked.'],
+      ['p', 'Some verbs are irregular. They change in other ways and do not take -ed. Go becomes went, eat becomes ate, and see becomes saw.'],
+      ['h', 'Making the simple future'],
+      ['p', 'For the simple future, we put the word will before the verb. For example: She will visit her grandmother next week.'],
+    ],
+    figures: [
+      {
+        id: 'tense',
+        kind: 'flowchart',
+        title: 'The three tenses',
+        nodes: ['Past: it happened', 'Present: it happens', 'Future: it will happen'],
+        links: 'chain',
+        linkLabel: 'then',
+        spoken: 'A timeline with three boxes. The past: it has already happened. The present: it happens now or regularly. The future: it will happen later.',
+        alt: 'Past, present, future.',
+      },
+    ],
+    terms: [
+      ['Tense', 'The form of a verb that shows when something happens.', '⏳'],
+      ['Verb', 'A word that shows an action, like run or eat.', '🏃'],
+      ['Regular verb', 'A verb that makes its past tense by adding -ed.', '✅'],
+      ['Irregular verb', 'A verb that changes in another way in the past, like go and went.', '🔀'],
+      ['Simple future', 'A tense made with will, for things that have not happened yet.', '⏩'],
+    ],
+    summary: ['A tense shows when something happens: past, present or future.', 'Regular verbs add -ed for the simple past; irregular verbs change in other ways.', 'The simple future uses will before the verb.'],
+    plain:
+      'A tense tells us when something happens. The past already happened. The present is happening now. The future will happen later. For the past, most verbs end in -ed. For the future, we put will before the verb.',
+    quiz: [
+      ['Which sentence is in the simple past?', ['She sings a song.', 'She will sing a song.', 'She sang a song.', 'She is singing.'], 2, 'Look for something that already happened.', 'Sang is the simple past of sing.'],
+      ['What is the simple past of "go"?', ['goed', 'went', 'gone', 'going'], 1, 'It is an irregular verb.', 'The simple past of go is went.'],
+      ['Which word do we use to make the simple future?', ['was', 'did', 'will', 'has'], 2, 'It comes before the verb.', 'We use will before the verb for the simple future.'],
+      ['Which sentence is correct?', ['Yesterday I eat rice.', 'Yesterday I will eat rice.', 'Yesterday I eating rice.', 'Yesterday I ate rice.'], 3, 'Yesterday means the past.', 'Ate is the simple past of eat, so it goes with yesterday.'],
+      ['"Birds fly in the sky." is in which tense?', ['past', 'present', 'future', 'none'], 1, 'It is a general fact true now.', 'Fly is in the simple present tense.'],
+    ],
+    faq: [
+      ['What is a tense?', 'A tense is the form of a verb that tells us when something happens: in the past, present or future.'],
+      ['How do you make the simple past?', 'Most regular verbs add -ed. Irregular verbs change in other ways, like go and went.'],
+      ['How do you make the simple future?', 'Put the word will before the verb, like she will visit.'],
+    ],
+  },
+
+  {
+    id: 'english-idioms',
+    subject: 'English',
+    title: 'Idioms: Words That Do Not Mean What They Say',
+    level: 'Class 6',
+    band: 'middle',
+    blocks: [
+      ['h', 'Idioms: Words That Do Not Mean What They Say'],
+      ['p', 'An idiom is a group of words with a meaning that is different from the meaning of the separate words. If you read an idiom word by word, it can sound very strange. You have to learn what the whole phrase means.'],
+      ['p', 'For example, if someone says "It was a piece of cake", they do not mean there was cake. They mean that it was very easy.'],
+      ['list', ['A piece of cake: something very easy.', 'Under the weather: feeling a little ill.', 'Break the ice: start a friendly conversation with people you do not know.', 'Once in a blue moon: very rarely.', 'Hit the books: study hard.', 'Spill the beans: tell a secret by mistake.']],
+      ['p', 'Mina felt under the weather, so she missed school. Her friends hit the books for the test, and Mina heard that the test was a piece of cake. When Raj joined the new class, he broke the ice with a smile.'],
+      ['p', 'Tip: when a phrase makes no sense word by word, stop and ask yourself, "Could this be an idiom?" Then look at the other sentences around it for clues.'],
+    ],
+    terms: [
+      ['Idiom', 'A phrase whose meaning is different from the meaning of its separate words.', '💬'],
+      ['Literal', 'Meaning exactly what the words say.', '📖'],
+      ['Figurative', 'Using words in a way that is not literal, to give a picture or feeling.', '🎨'],
+      ['Context', 'The other words and sentences around a phrase that help explain it.', '🧩'],
+    ],
+    figurative: [
+      ['a piece of cake', 'Something that is very easy to do.'],
+      ['under the weather', 'Feeling a little ill.'],
+      ['break the ice', 'Start a friendly conversation with people who do not know each other.'],
+      ['once in a blue moon', 'Very rarely.'],
+      ['hit the books', 'Study hard.'],
+      ['spill the beans', 'Tell a secret by mistake.'],
+    ],
+    summary: ['An idiom means something different from its separate words.', 'We must learn the meaning of the whole phrase.', 'Clues in the sentences around an idiom help us understand it.'],
+    plain:
+      'An idiom is a phrase that does not mean what the words say. "A piece of cake" means very easy. "Under the weather" means a little ill. You have to learn what the whole phrase means.',
+    quiz: [
+      ['"It was a piece of cake" means the test was…', ['sweet', 'very hard', 'tasty', 'very easy'], 3, 'It is about how hard the test was.', 'A piece of cake is an idiom for something very easy.'],
+      ['If someone is "under the weather", they are…', ['standing in the rain', 'feeling a little ill', 'very happy', 'lost'], 1, 'Think about how someone might feel if they stay home.', 'Under the weather means feeling a little ill.'],
+      ['What does "once in a blue moon" mean?', ['every night', 'at midnight', 'very rarely', 'every month'], 2, 'A blue moon is a very rare sight.', 'Once in a blue moon means very rarely.'],
+      ['To "break the ice" means to…', ['smash frozen water', 'feel cold', 'stop talking', 'start a friendly talk'], 3, 'It helps strangers feel comfortable.', 'Breaking the ice means starting a friendly conversation.'],
+      ['What does "spill the beans" mean?', ['drop some food', 'tell a secret by mistake', 'cook dinner', 'make a mess'], 1, 'It is about a secret.', 'Spilling the beans means telling a secret by mistake.'],
+    ],
+    faq: [
+      ['What is an idiom?', 'An idiom is a phrase with a meaning different from its separate words, like a piece of cake, which means very easy.'],
+      ['What does a piece of cake mean?', 'A piece of cake means something that is very easy to do.'],
+      ['How can I understand an idiom?', 'Learn the meaning of the whole phrase, and look at the other sentences for clues.'],
+    ],
+  },
+
+  {
+    id: 'hindi-sangya',
+    subject: 'Hindi',
+    title: 'संज्ञा',
+    level: 'Class 6',
+    band: 'middle',
+    language: 'hi',
+    blocks: [
+      ['h', 'संज्ञा'],
+      ['p', 'किसी व्यक्ति, वस्तु, स्थान या भाव के नाम को संज्ञा कहते हैं। जैसे: राम, किताब, दिल्ली और ईमानदारी।'],
+      ['p', 'संज्ञा के तीन मुख्य भेद होते हैं: व्यक्तिवाचक संज्ञा, जातिवाचक संज्ञा और भाववाचक संज्ञा।'],
+      ['fig', 'bhed', 'चित्र 1: संज्ञा के तीन भेद'],
+      ['list', ['व्यक्तिवाचक संज्ञा: किसी खास व्यक्ति, वस्तु या स्थान के नाम को व्यक्तिवाचक संज्ञा कहते हैं। जैसे: गाँधीजी, गंगा, जयपुर।', 'जातिवाचक संज्ञा: जिस शब्द से एक ही जाति के सभी प्राणियों या वस्तुओं का बोध हो, उसे जातिवाचक संज्ञा कहते हैं। जैसे: लड़का, नदी, शहर।', 'भाववाचक संज्ञा: जिस शब्द से गुण, दशा या भाव का बोध हो, उसे भाववाचक संज्ञा कहते हैं। जैसे: मिठास, बचपन, खुशी।']],
+      ['p', 'याद रखिए: जिसे हम देख या छू सकते हैं, वह आमतौर पर व्यक्तिवाचक या जातिवाचक संज्ञा होती है। जिसे हम केवल महसूस कर सकते हैं, जैसे प्यार या साहस, वह भाववाचक संज्ञा होती है।'],
+    ],
+    figures: [
+      {
+        id: 'bhed',
+        kind: 'labeled-diagram',
+        title: 'संज्ञा के तीन भेद',
+        nodes: ['व्यक्तिवाचक संज्ञा', 'जातिवाचक संज्ञा', 'भाववाचक संज्ञा'],
+        spoken: 'संज्ञा के तीन भेद हैं: व्यक्तिवाचक संज्ञा, जातिवाचक संज्ञा और भाववाचक संज्ञा।',
+        alt: 'संज्ञा के तीन भेद।',
+      },
+    ],
+    terms: [
+      ['संज्ञा', 'किसी व्यक्ति, वस्तु, स्थान या भाव का नाम।', '📝'],
+      ['व्यक्तिवाचक संज्ञा', 'किसी खास व्यक्ति, वस्तु या स्थान का नाम।', '👤'],
+      ['जातिवाचक संज्ञा', 'एक ही जाति के सभी प्राणियों या वस्तुओं का नाम।', '👥'],
+      ['भाववाचक संज्ञा', 'गुण, दशा या भाव का नाम।', '💛'],
+      ['भाव', 'मन की कोई अवस्था या गुण, जिसे हम महसूस करते हैं।', '💭'],
+    ],
+    summary: ['किसी व्यक्ति, वस्तु, स्थान या भाव के नाम को संज्ञा कहते हैं।', 'संज्ञा के तीन भेद हैं: व्यक्तिवाचक, जातिवाचक और भाववाचक।', 'जिसे केवल महसूस किया जा सकता है, वह भाववाचक संज्ञा है।'],
+    plain:
+      'संज्ञा नाम बताने वाला शब्द होता है। यह किसी व्यक्ति, वस्तु, स्थान या भाव का नाम हो सकता है। संज्ञा के तीन भेद हैं। खास नाम व्यक्तिवाचक होते हैं। सबके लिए एक नाम जातिवाचक होता है। गुण या भाव का नाम भाववाचक होता है।',
+    quiz: [
+      ['"दिल्ली" कौन-सी संज्ञा है?', ['जातिवाचक', 'भाववाचक', 'व्यक्तिवाचक', 'सर्वनाम'], 2, 'यह एक खास स्थान का नाम है।', 'दिल्ली एक खास स्थान का नाम है, इसलिए यह व्यक्तिवाचक संज्ञा है।'],
+      ['"ईमानदारी" कौन-सी संज्ञा है?', ['व्यक्तिवाचक', 'जातिवाचक', 'क्रिया', 'भाववाचक'], 3, 'यह एक गुण है, जिसे हम देख या छू नहीं सकते।', 'ईमानदारी एक गुण का नाम है, इसलिए यह भाववाचक संज्ञा है।'],
+      ['"नदी" कौन-सी संज्ञा है?', ['जातिवाचक', 'व्यक्तिवाचक', 'भाववाचक', 'विशेषण'], 0, 'यह सभी नदियों के लिए एक नाम है।', 'नदी एक ही जाति की सभी वस्तुओं का नाम है, इसलिए यह जातिवाचक संज्ञा है।'],
+      ['संज्ञा के कितने मुख्य भेद हैं?', ['दो', 'चार', 'तीन', 'पाँच'], 2, 'व्यक्तिवाचक, जातिवाचक और एक और।', 'संज्ञा के तीन मुख्य भेद हैं।'],
+      ['इनमें से भाववाचक संज्ञा कौन-सी है?', ['किताब', 'मिठास', 'गंगा', 'लड़का'], 1, 'जिसे हम महसूस कर सकते हैं।', 'मिठास एक गुण का नाम है, इसलिए यह भाववाचक संज्ञा है।'],
+    ],
+    faq: [
+      ['संज्ञा किसे कहते हैं?', 'किसी व्यक्ति, वस्तु, स्थान या भाव के नाम को संज्ञा कहते हैं।'],
+      ['संज्ञा के कितने भेद हैं?', 'संज्ञा के तीन भेद हैं: व्यक्तिवाचक, जातिवाचक और भाववाचक।'],
+      ['भाववाचक संज्ञा क्या है?', 'गुण, दशा या भाव के नाम को भाववाचक संज्ञा कहते हैं, जैसे मिठास और बचपन।'],
+    ],
+  },
+]

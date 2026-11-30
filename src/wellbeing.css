@@ -1,0 +1,322 @@
+/* Check-in, park a thought, About me card, grounding and steady taps. Plain and still: no animation anywhere here. */
+
+/* ---------- "How are you right now?" ---------- */
+.checkin {
+  display: grid;
+  gap: 0.8rem;
+  text-align: left;
+}
+.checkin h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.checkin h2:focus {
+  outline: none;
+}
+.checkin p {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+.feel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+@media (min-width: 620px) {
+  .feel-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.feel {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.15rem;
+  min-height: 112px;
+  padding: 0.8rem 0.5rem;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.feel:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+.feel-emoji {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.feel-label {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+.feel-hint {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+.tweaks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tweak[aria-pressed='true'] {
+  border-color: var(--good);
+  opacity: 1;
+}
+.tweak-status {
+  min-height: 1.4em;
+  color: var(--muted);
+  font-size: 0.95rem !important;
+}
+
+/* ---------- park a thought ---------- */
+.park {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 14px;
+  background: var(--panel);
+}
+.park-label {
+  display: grid;
+  gap: 0.15rem;
+  font-weight: 700;
+}
+.park-label small {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+.park-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.park-input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: max(1rem, 16px);
+}
+.park-input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.park-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.park-status {
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.parked {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--panel-2);
+  text-align: left;
+}
+.parked h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 1.1rem;
+}
+.parked .muted {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 0.9rem;
+}
+.parked ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.parked li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.3rem 0 0.3rem 0.7rem;
+  border-radius: 10px;
+  background: var(--panel);
+}
+.parked li span {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- About me card ---------- */
+.am-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.am-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0;
+  font-size: 1.4rem;
+}
+.am .muted {
+  margin: 0 0 0.9rem;
+}
+.am-field {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.9rem;
+}
+.am-field label,
+.am-group legend {
+  font-weight: 700;
+}
+.am-text {
+  min-height: 5.5rem;
+  padding: 0.6rem 0.8rem;
+  resize: vertical;
+  font: inherit;
+}
+.am-group {
+  margin: 0 0 0.9rem;
+  padding: 0;
+  border: 0;
+}
+.am-group legend {
+  margin-bottom: 0.4rem;
+}
+.am-chips label {
+  flex: 0 1 auto;
+  text-align: left;
+  padding: 0.45rem 0.9rem;
+}
+.am-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+.am-status {
+  min-height: 1.4em;
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+}
+.am-card {
+  padding: 1.2rem 1.3rem;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: #ffffff;
+  color: #111827;
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+.am-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.6rem;
+}
+.am-card h4 {
+  margin: 0.9rem 0 0.25rem;
+  font-size: 1.05rem;
+  color: #374151;
+}
+.am-card ul {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+.am-foot {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+.am-print {
+  display: none;
+}
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .am-print,
+  .am-print * {
+    visibility: visible !important;
+  }
+  .am-print {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    padding: 1.5cm;
+    background: #fff;
+  }
+  .am-print .am-card {
+    border: 0;
+    font-size: 14pt;
+  }
+}
+
+/* ---------- 5-4-3-2-1 grounding ---------- */
+.ground {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin: 1.2rem 0 0.2rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--panel-2);
+  text-align: center;
+}
+.ground-count {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--panel);
+  font-size: 2rem;
+  font-weight: 700;
+}
+.ground-text {
+  margin: 0;
+  max-width: 30rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.ground-text:focus {
+  outline: none;
+}
+.ground .muted {
+  margin: 0;
+}
+.ground .ow-actions {
+  width: 100%;
+  max-width: 22rem;
+}
+
+/* ---------- steady taps in the quiz ---------- */
+.answer.picked {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.check-row-quiz {
+  display: grid;
+  margin-top: 0.6rem;
+}

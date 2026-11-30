@@ -1,0 +1,208 @@
+/* Lesson library. Loaded last. */
+.library {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.library-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.library-head.visual-banner {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  box-shadow: var(--shadow-1);
+}
+.library-title-group {
+  flex: 1;
+  min-width: 0;
+}
+.library-art {
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex: none;
+}
+@media (max-width: 460px) {
+  .library-art {
+    display: none;
+  }
+}
+.library-head h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+}
+.library-head p {
+  margin: 0.2rem 0 0;
+}
+.library-filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+@media (min-width: 560px) {
+  .library-filters {
+    grid-template-columns: 1fr 280px;
+  }
+}
+.library-filters input,
+.library-filters select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 52px;
+  padding: 0 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: max(1rem, 16px);
+}
+.subject-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.subject-chip {
+  min-height: 44px;
+  padding: 0 0.95rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.93rem;
+  cursor: pointer;
+}
+.subject-chip:hover {
+  border-color: var(--accent);
+}
+.subject-chip[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.library-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.lesson-grid {
+  display: grid;
+  gap: 0.8rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 640px) {
+  .lesson-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.lesson-card {
+  --sc: #64748b;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 100%;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  border: 1.5px solid var(--line);
+  border-left: 6px solid var(--sc);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+  transition: transform 0.12s, border-color 0.12s;
+}
+.lesson-card:hover {
+  border-color: var(--sc);
+  transform: translateY(-1px);
+}
+.lesson-subject {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sc) 16%, var(--panel));
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.lesson-title {
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.lesson-teaser {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+.lesson-meta {
+  margin-top: auto;
+  padding-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.lesson-card[data-subject='Mathematics'] { --sc: #2563eb; }
+.lesson-card[data-subject='Physics'] { --sc: #7c3aed; }
+.lesson-card[data-subject='Chemistry'] { --sc: #db2777; }
+.lesson-card[data-subject='Biology'] { --sc: #16a34a; }
+.lesson-card[data-subject='Environmental Studies'] { --sc: #0d9488; }
+.lesson-card[data-subject='History'] { --sc: #b45309; }
+.lesson-card[data-subject='Geography'] { --sc: #0284c7; }
+.lesson-card[data-subject='Civics'] { --sc: #dc2626; }
+.lesson-card[data-subject='Economics'] { --sc: #ca8a04; }
+.lesson-card[data-subject='English'] { --sc: #4f46e5; }
+.lesson-card[data-subject='Hindi'] { --sc: #ea580c; }
+.lesson-card[data-subject='Computer Science'] { --sc: #475569; }
+.lesson-card[data-subject='Health and Nutrition'] { --sc: #65a30d; }
+.no-lessons {
+  padding: 1.2rem;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+}
+.no-lessons p {
+  margin: 0 0 0.8rem;
+}
+.library .fineprint {
+  margin: 0.5rem 0 0;
+  max-width: none;
+}
+body[data-contrast='on'] .lesson-card {
+  border-color: #fff;
+}
+
+/* Extremely narrow screens (under 300px): tighten the header so its buttons never push the page sideways. */
+@media (max-width: 300px) {
+  .topbar {
+    padding-inline: 0.5rem;
+  }
+  .topbar-actions {
+    gap: 0.2rem;
+  }
+  .chip-btn {
+    min-width: 44px;
+    padding-inline: 0.4rem;
+  }
+  .brand svg {
+    display: none;
+  }
+  .library-head {
+    flex-direction: column;
+  }
+}

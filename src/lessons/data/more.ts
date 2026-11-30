@@ -1,0 +1,218 @@
+import type { LessonSrc } from '../build'
+
+export const MORE_LESSONS: LessonSrc[] = [
+  {
+    id: 'maths-fractions',
+    subject: 'Mathematics',
+    title: 'Fractions: Parts of a Whole',
+    level: 'Class 6',
+    band: 'middle',
+    blocks: [
+      ['h', 'Fractions: Parts of a Whole'],
+      [
+        'p',
+        'A fraction tells us how many equal parts we have out of a whole. In the fraction 3/4, the number on the top, 3, is called the numerator. The number at the bottom, 4, is called the denominator.',
+        'A fraction tells us how many equal parts we have out of a whole. In the fraction three-fourths, the number on the top, 3, is called the numerator. The number at the bottom, 4, is called the denominator.',
+      ],
+      ['fig', 'parts', 'Figure 1: The two numbers in a fraction'],
+      [
+        'p',
+        'Imagine a roti cut into 4 equal pieces. If you eat 1 piece, you have eaten 1/4 of the roti. If you eat 3 pieces, you have eaten 3/4.',
+        'Imagine a roti cut into 4 equal pieces. If you eat 1 piece, you have eaten one-fourth of the roti. If you eat 3 pieces, you have eaten three-fourths.',
+      ],
+      ['h', 'Adding fractions with the same denominator'],
+      ['p', 'When the denominators are the same, we add the numerators and keep the denominator the same.'],
+      ['eq', '2/7 + 3/7 = 5/7', 'Two-sevenths plus three-sevenths equals five-sevenths.'],
+      ['h', 'Comparing fractions'],
+      [
+        'p',
+        'If two fractions have the same denominator, the one with the bigger numerator is bigger. So 5/8 is greater than 3/8. If the numerators are the same, the fraction with the smaller denominator is bigger, because its pieces are bigger. So 1/2 is greater than 1/4.',
+        'If two fractions have the same denominator, the one with the bigger numerator is bigger. So five-eighths is greater than three-eighths. If the numerators are the same, the fraction with the smaller denominator is bigger, because its pieces are bigger. So one-half is greater than one-fourth.',
+      ],
+      ['list', ['Same denominator: compare the numerators.', 'Same numerator: the smaller denominator gives the bigger fraction.', 'Equivalent fractions have the same value, like 1/2 and 2/4.']],
+    ],
+    figures: [
+      {
+        id: 'parts',
+        kind: 'labeled-diagram',
+        title: 'Parts of a fraction',
+        nodes: ['Numerator: the parts we have', 'Denominator: the equal parts in the whole'],
+        spoken: 'A fraction has two numbers. The numerator is on the top and shows the parts we have. The denominator is on the bottom and shows how many equal parts make the whole.',
+        alt: 'Numerator on top, denominator at the bottom.',
+      },
+    ],
+    terms: [
+      ['Fraction', 'A number that shows equal parts of a whole.', '🍕'],
+      ['Numerator', 'The top number: how many parts we have.', '🔝'],
+      ['Denominator', 'The bottom number: how many equal parts make the whole.', '🔽'],
+      ['Equivalent fractions', 'Different fractions with the same value, like 1/2 and 2/4.', '⚖️'],
+    ],
+    summary: ['A fraction shows equal parts of a whole, with a numerator on top and a denominator at the bottom.', 'With the same denominator, add the numerators and keep the denominator.', 'To compare, look at the numerators or the denominators.'],
+    plain:
+      'A fraction shows parts of a whole. The top number tells how many parts we have. The bottom number tells how many equal parts there are in all. To add fractions with the same bottom number, add the top numbers.',
+    quiz: [
+      ['In the fraction 3/4, what is the denominator?', ['3', '7', '1', '4'], 3, 'It is the bottom number.', 'The denominator is the bottom number, which is 4.'],
+      ['What is 2/7 + 3/7?', ['5/14', '6/7', '5/7', '1/7'], 2, 'Add the tops, keep the bottom.', '2 + 3 = 5, and the denominator stays 7, so the answer is 5/7.'],
+      ['Which is bigger, 3/8 or 5/8?', ['They are equal', '3/8', 'Cannot say', '5/8'], 3, 'The denominators are the same, so look at the numerators.', '5 is bigger than 3, so 5/8 is bigger.'],
+      ['A roti is cut into 8 equal pieces and you eat 3. What fraction did you eat?', ['5/8', '8/3', '3/8', '3/5'], 2, 'Parts eaten over total parts.', '3 pieces out of 8 is 3/8.'],
+      ['Which fraction is equal to 1/2?', ['2/3', '1/4', '3/4', '2/4'], 3, 'Multiply the top and bottom by 2.', '2/4 has the same value as 1/2.'],
+    ],
+    faq: [
+      ['What is a numerator?', 'The numerator is the top number of a fraction. It shows how many parts we have.'],
+      ['What is a denominator?', 'The denominator is the bottom number of a fraction. It shows how many equal parts make the whole.'],
+      ['How do you add fractions with the same denominator?', 'Add the numerators and keep the denominator the same. For example, 2 sevenths plus 3 sevenths is 5 sevenths.'],
+    ],
+  },
+
+  {
+    id: 'maths-pythagoras',
+    subject: 'Mathematics',
+    title: 'The Pythagoras Theorem',
+    level: 'Class 7',
+    band: 'middle',
+    blocks: [
+      ['h', 'The Pythagoras Theorem'],
+      ['p', 'A right-angled triangle has one angle of 90 degrees. The side opposite the right angle is the longest side. It is called the hypotenuse. The other two sides are called the legs.'],
+      ['fig', 'triangle', 'Figure 1: A right-angled triangle'],
+      ['p', 'The Pythagoras theorem says: in a right-angled triangle, the square of the hypotenuse is equal to the sum of the squares of the other two sides.'],
+      ['eq', 'a² + b² = c²', 'a squared plus b squared equals c squared, where c is the hypotenuse.'],
+      ['p', 'Let us check it with a triangle whose legs are 3 cm and 4 cm. The squares of the legs are 9 and 16, and 9 plus 16 is 25. The square root of 25 is 5, so the hypotenuse is 5 cm.'],
+      ['eq', '3² + 4² = 9 + 16 = 25 = 5²', 'Three squared plus four squared equals nine plus sixteen, which equals twenty-five, which equals five squared.'],
+      ['h', 'Using the theorem'],
+      ['list', ['To find the hypotenuse, add the squares of the legs and take the square root.', 'To find a missing leg, subtract the square of the known leg from the square of the hypotenuse.', 'Three numbers such as 3, 4, 5 or 5, 12, 13 that fit the rule are called Pythagorean triplets.']],
+      ['p', 'Builders use this idea. A ladder leaning on a wall, the wall and the ground form a right-angled triangle, so we can find how far up the wall the ladder reaches.'],
+    ],
+    figures: [
+      {
+        id: 'triangle',
+        kind: 'labeled-diagram',
+        title: 'Sides of a right-angled triangle',
+        nodes: ['Leg a', 'Leg b', 'Hypotenuse c (opposite the right angle)'],
+        spoken: 'A right-angled triangle has two legs, a and b, that meet at the right angle. The longest side, c, is opposite the right angle. It is called the hypotenuse.',
+        alt: 'Right triangle with legs a and b and hypotenuse c.',
+      },
+    ],
+    terms: [
+      ['Right-angled triangle', 'A triangle with one angle of 90 degrees.', '📐'],
+      ['Hypotenuse', 'The longest side, opposite the right angle.', '📏'],
+      ['Legs', 'The two shorter sides that meet at the right angle.', '🦵'],
+      ['Square root', 'A number that gives the original number when multiplied by itself. The square root of 25 is 5.', '√'],
+      ['Pythagorean triplet', 'Three whole numbers that fit a² + b² = c², like 3, 4, 5.', '3️⃣'],
+    ],
+    summary: ['In a right-angled triangle, a² + b² = c², where c is the hypotenuse.', 'The hypotenuse is the longest side, opposite the right angle.', 'The rule lets us find a missing side.'],
+    plain:
+      'A right triangle has one square corner. The longest side is the hypotenuse. If you square the two shorter sides and add them, you get the square of the long side. This helps us find a side we do not know.',
+    quiz: [
+      ['Which side of a right-angled triangle is the hypotenuse?', ['The shortest side', 'The side opposite the right angle', 'Any side', 'The bottom side'], 1, 'It is the longest side.', 'The hypotenuse is opposite the right angle and is the longest side.'],
+      ['The legs of a right triangle are 3 cm and 4 cm. What is the hypotenuse?', ['7 cm', '12 cm', '25 cm', '5 cm'], 3, '9 + 16 = 25. Then take the square root.', 'The square root of 25 is 5, so the hypotenuse is 5 cm.'],
+      ['Which set can be the sides of a right-angled triangle?', ['2, 3, 4', '4, 5, 7', '5, 12, 13', '6, 7, 8'], 2, 'Check if a² + b² = c² for the biggest number.', '25 + 144 = 169, which is 13 squared, so 5, 12, 13 works.'],
+      ['Legs 6 and 8. What is c²?', ['14', '48', '28', '100'], 3, 'Square each leg and add.', '36 + 64 = 100.'],
+      ['The Pythagoras theorem works for which triangles?', ['All triangles', 'Only equilateral triangles', 'Only right-angled triangles', 'Only triangles with equal sides'], 2, 'It needs a 90 degree angle.', 'It works only for right-angled triangles.'],
+    ],
+    faq: [
+      ['What is the Pythagoras theorem?', 'In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides. a squared plus b squared equals c squared.'],
+      ['What is the hypotenuse?', 'The hypotenuse is the longest side of a right-angled triangle, opposite the right angle.'],
+      ['What is a Pythagorean triplet?', 'Three whole numbers that fit the rule, like 3, 4 and 5, or 5, 12 and 13.'],
+    ],
+  },
+
+  {
+    id: 'computer-algorithms',
+    subject: 'Computer Science',
+    title: 'What Is an Algorithm?',
+    level: 'Class 6',
+    band: 'middle',
+    blocks: [
+      ['h', 'What Is an Algorithm?'],
+      ['p', 'An algorithm is a list of clear steps to solve a problem or to finish a task. A recipe is an algorithm. So are the steps to make a cup of tea.'],
+      ['list', ['Boil water.', 'Add tea leaves.', 'Add milk and sugar.', 'Boil for a minute.', 'Strain the tea into a cup.']],
+      ['p', 'A good algorithm has steps that are clear, in the right order, and it comes to an end. If the steps are mixed up or missing, the task may go wrong. Imagine adding sugar before boiling water: the tea would not be made properly.'],
+      ['fig', 'flow', 'Figure 1: A flowchart for making tea'],
+      ['p', 'A flowchart shows an algorithm as a picture. In a flowchart, an oval shows the start or the end, a rectangle shows a step, and a diamond shows a yes or no question. Arrows show which step comes next.'],
+      ['p', 'Computers do not think for themselves. They follow algorithms that people write as programs. A program is a set of instructions that a computer can understand.'],
+    ],
+    figures: [
+      {
+        id: 'flow',
+        kind: 'flowchart',
+        title: 'Making tea',
+        nodes: ['Start', 'Boil water', 'Add tea leaves', 'Add milk and sugar', 'Strain into a cup', 'End'],
+        links: 'chain',
+        linkLabel: '',
+        spoken: 'A flowchart with six steps in order. Start. Boil water. Add tea leaves. Add milk and sugar. Strain into a cup. End.',
+        alt: 'Flowchart of the steps for making tea.',
+      },
+    ],
+    terms: [
+      ['Algorithm', 'A list of clear steps to solve a problem or finish a task.', '🧩'],
+      ['Flowchart', 'A picture that shows the steps of an algorithm with shapes and arrows.', '🔀'],
+      ['Program', 'A set of instructions that a computer can follow.', '💻'],
+      ['Input', 'Information that goes into a computer.', '⌨️'],
+      ['Output', 'The result that a computer gives back.', '🖥️'],
+    ],
+    summary: ['An algorithm is a list of clear steps in the right order that ends.', 'A flowchart shows an algorithm as a picture.', 'Computers follow algorithms written as programs.'],
+    plain:
+      'An algorithm is a set of steps to do a job, like a recipe. The steps must be clear and in the right order. A flowchart draws the steps as a picture. A computer follows steps that people write in a program.',
+    quiz: [
+      ['What is an algorithm?', ['A kind of computer', 'A game', 'A cable', 'A list of clear steps to do a task'], 3, 'A recipe is one.', 'An algorithm is a list of clear steps to finish a task.'],
+      ['In a flowchart, which shape is used for a yes or no question?', ['Oval', 'Rectangle', 'Diamond', 'Circle'], 2, 'It looks like a tilted square.', 'A diamond is used for a decision.'],
+      ['What should a good algorithm do?', ['Never stop', 'Have clear steps in the right order and end', 'Skip steps', 'Use secret words'], 1, 'Think about a recipe.', 'A good algorithm has clear steps, in order, and it ends.'],
+      ['Which everyday thing is most like an algorithm?', ['A rainbow', 'A river', 'A recipe', 'A mountain'], 2, 'It has steps to follow.', 'A recipe is a list of steps, like an algorithm.'],
+      ['What does a computer follow to do a task?', ['A program', 'A poster', 'A pencil', 'A wall'], 0, 'People write it.', 'Computers follow programs, which are algorithms written for a computer.'],
+    ],
+    faq: [
+      ['What is an algorithm?', 'An algorithm is a list of clear steps in the right order to solve a problem or finish a task.'],
+      ['What is a flowchart?', 'A flowchart shows an algorithm as a picture, using shapes and arrows.'],
+      ['What shape shows a question in a flowchart?', 'A diamond shows a yes or no question.'],
+    ],
+  },
+
+  {
+    id: 'health-balanced-diet',
+    subject: 'Health and Nutrition',
+    title: 'A Balanced Diet',
+    level: 'Class 6',
+    band: 'middle',
+    blocks: [
+      ['h', 'A Balanced Diet'],
+      ['p', 'Food gives us energy, helps us grow and helps our body fight disease. The useful substances in food are called nutrients. There is a saying that you are what you eat, because the food we eat affects our health.'],
+      ['fig', 'nutrients', 'Figure 1: The main parts of our food'],
+      ['list', ['Carbohydrates give energy. Rice, roti and potatoes are rich in carbohydrates.', 'Proteins help the body grow and repair itself. Dal, eggs, paneer, milk and pulses have proteins.', 'Fats give energy and are stored for later. Ghee, oil and nuts have fats.', 'Vitamins and minerals protect the body. Amla and oranges have vitamin C. Spinach and jaggery have iron.', 'Fibre helps digestion. Vegetables, fruits and whole grains have fibre.', 'Water helps in digestion and keeps the body working.']],
+      ['p', 'A balanced diet has all the nutrients in the right amounts. Eating too much of one thing, or too little of another, can make us unwell.'],
+      ['p', 'When the body does not get enough of a nutrient, we can get a deficiency disease. A lack of iron can cause anaemia. A lack of vitamin D can cause rickets, which makes bones weak. A lack of iodine can cause goitre.'],
+    ],
+    figures: [
+      {
+        id: 'nutrients',
+        kind: 'labeled-diagram',
+        title: 'Nutrients in food',
+        nodes: ['Carbohydrates: energy', 'Proteins: growth and repair', 'Fats: stored energy', 'Vitamins and minerals: protection', 'Fibre: digestion', 'Water'],
+        spoken: 'A diagram of the six parts of a balanced diet: carbohydrates for energy, proteins for growth and repair, fats for stored energy, vitamins and minerals for protection, fibre for digestion, and water.',
+        alt: 'Six nutrients and what they do.',
+      },
+    ],
+    terms: [
+      ['Nutrient', 'A useful substance in food that our body needs.', '🥗'],
+      ['Carbohydrates', 'Nutrients that give us energy, like rice and roti.', '🍚'],
+      ['Proteins', 'Nutrients that help the body grow and repair, like dal and eggs.', '🥚'],
+      ['Balanced diet', 'Food with all the nutrients in the right amounts.', '⚖️'],
+      ['Deficiency', 'A lack of a nutrient that can make us unwell.', '⚠️'],
+    ],
+    figurative: [['you are what you eat', 'The food you eat affects your health and how you feel.']],
+    summary: ['Food gives us energy, helps growth and protects us from disease.', 'A balanced diet has all the nutrients in the right amounts.', 'A lack of a nutrient can cause a deficiency disease.'],
+    plain:
+      'Food gives us energy and helps us grow. Different foods have different nutrients. Rice and roti give energy. Dal and eggs help us grow. Fruit and vegetables keep us healthy. We need all of them in the right amounts.',
+    quiz: [
+      ['Rice and roti are rich in which nutrient?', ['Proteins', 'Vitamin C', 'Iodine', 'Carbohydrates'], 3, 'It gives energy.', 'Rice and roti are rich in carbohydrates, which give energy.'],
+      ['Which nutrient helps the body grow and repair itself?', ['Fibre', 'Proteins', 'Water', 'Salt'], 1, 'Dal and eggs have a lot of it.', 'Proteins help the body grow and repair.'],
+      ['A lack of iron can cause…', ['rickets', 'scurvy', 'anaemia', 'goitre'], 2, 'Spinach and jaggery help prevent it.', 'A lack of iron can cause anaemia.'],
+      ['Which part of food helps digestion?', ['Fibre', 'Sweets', 'Sugar', 'Salt'], 0, 'Vegetables and whole grains have it.', 'Fibre helps digestion.'],
+      ['What is a balanced diet?', ['Eating only sweets', 'Eating once a day', 'Having all the nutrients in the right amounts', 'Eating only proteins'], 2, 'Think of variety.', 'A balanced diet has all the nutrients in the right amounts.'],
+    ],
+    faq: [
+      ['What is a balanced diet?', 'A balanced diet has all the nutrients in the right amounts: carbohydrates, proteins, fats, vitamins, minerals, fibre and water.'],
+      ['Which foods give energy?', 'Rice, roti and potatoes give energy. Ghee, oil and nuts also give energy.'],
+      ['What can a lack of iron cause?', 'A lack of iron can cause anaemia. Spinach and jaggery have iron.'],
+    ],
+  },
+]

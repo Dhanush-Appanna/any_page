@@ -1,0 +1,312 @@
+/* Visual schedule, "what's next" preview, and the "Too much?" sheet. Loaded last. */
+
+/* ---------- visual schedule ---------- */
+.schedule {
+  display: flex;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.2rem 0.1rem 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.schedule li {
+  flex: none;
+}
+.sch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 64px;
+  min-height: 62px;
+  padding: 0.4rem 0.6rem;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.sch-num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--panel-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.sch small {
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.sch.now {
+  border-color: var(--accent);
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+}
+.sch.now .sch-num {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.sch.done .sch-num {
+  background: var(--good);
+  color: #fff;
+}
+.sch:hover {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+}
+
+/* ---------- what comes next ---------- */
+.next-up {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 4px solid var(--line);
+  border-radius: 0 10px 10px 0;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- "Too much?" button and sheet ---------- */
+.chip-calm {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+.ow {
+  max-width: 560px;
+}
+.ow h2 {
+  margin: 0.4rem 0 0.2rem;
+  font-size: 1.6rem;
+}
+.ow-lede {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+.ow-one {
+  margin: 0 0 1.1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: var(--panel-2);
+}
+.ow-one span {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ow-one p {
+  margin: 0.3rem 0 0;
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+.ow-actions {
+  display: grid;
+  gap: 0.6rem;
+}
+.ow-note {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.breathe {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  margin: 1.2rem 0 0.2rem;
+}
+.breathe-circle {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 22%, var(--panel));
+  border: 3px solid var(--accent);
+  color: var(--text);
+  font-size: 2.2rem;
+  font-weight: 700;
+  transform: scale(0.72);
+  transition: transform 4s ease-in-out;
+}
+.breathe-circle.grow {
+  transform: scale(1);
+}
+.breathe-label {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+/* In Calm mode and for people who ask for reduced motion, the circle stays still: the words and numbers carry the guide. */
+body[data-calm='on'] .breathe-circle,
+body[data-calm='on'] .breathe-circle.grow {
+  transform: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .breathe-circle,
+  .breathe-circle.grow {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .chip-calm span {
+    display: none;
+  }
+}
+
+/* ---------- start small, welcome back, sprint display, neutral feedback ---------- */
+.starter {
+  align-items: stretch;
+  gap: 0.8rem;
+}
+.starter h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.starter p {
+  margin: 0;
+}
+.choices-col {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.3rem;
+}
+.welcome-back {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  font-size: 0.97rem;
+}
+.linkish {
+  display: inline;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 44px;
+}
+.feedback-line {
+  min-height: 1.4em;
+  margin: -0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.sprint-btn {
+  position: relative;
+  overflow: hidden;
+}
+.sprint-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--panel-2);
+}
+.sprint-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.term.fig {
+  border-bottom-style: dotted;
+  background: color-mix(in srgb, #f59e0b 16%, transparent);
+  border-bottom-color: #d97706;
+}
+.fig-pill {
+  border-color: color-mix(in srgb, #d97706 55%, var(--line));
+}
+.quick-check {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--panel-2);
+  text-align: left;
+}
+.quick-check h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.quick-check .muted {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.check-row input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--accent);
+}
+.finish .next-up {
+  width: 100%;
+  text-align: left;
+}
+
+/* quiz: what to expect, and skip */
+.expect {
+  display: grid;
+  gap: 0.8rem;
+  text-align: left;
+}
+.expect h1 {
+  margin: 0;
+}
+.expect-list {
+  margin: 0;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 1.15rem;
+}
+.skip-btn {
+  align-self: center;
+  min-height: 48px;
+}
+
+/* screen dimming for light sensitivity: sits above everything, never blocks taps */
+.dim-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #000;
+  pointer-events: none;
+}
+
+/* quiet first screen of the "Too much?" sheet */
+.ow-rest {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.5rem 1rem 1rem;
+  border-radius: 14px;
+  text-align: center;
+}
+.ow-rest h2 {
+  margin: 0;
+}
+body[data-calm='on'] .lens-art-card:hover {
+  transform: none;
+}

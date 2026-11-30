@@ -1,0 +1,72 @@
+/* Polish layer: toggles, small-screen header, and finishing touches. Loaded after styles.css and focus.css. */
+
+/* Toggle buttons get a real checkbox instead of an emoji, so state is visible without relying on colour alone. */
+.btn[aria-pressed]::before {
+  content: '';
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  opacity: 0.75;
+}
+.btn[aria-pressed='true']::before {
+  border-color: var(--accent);
+  opacity: 1;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
+}
+/* Sign and lens buttons already carry an icon; they should not also get a checkbox. */
+.sign-head .btn::before,
+.quiz-tools .btn[aria-pressed='true'].btn-accent::before {
+  content: none;
+}
+
+/* Small phones and narrow windows: header buttons become icon-only so nothing is cut off or scrolls sideways. */
+@media (max-width: 560px) {
+  .chip-btn {
+    min-width: 46px;
+    justify-content: center;
+    padding-inline: 0.65rem;
+  }
+  .chip-btn span {
+    display: none;
+  }
+  .brand-name {
+    font-size: 1.1rem;
+  }
+}
+@media (max-width: 330px) {
+  .brand-name {
+    display: none;
+  }
+}
+
+/* Phones: the main action (Done / Next question) stays pinned just above the tab bar so it is always in reach. */
+@media (max-width: 719px) {
+  .banner {
+    bottom: calc(var(--nav-h) + 1rem);
+  }
+  .focus-nav,
+  .quiz-bottom {
+    position: sticky;
+    bottom: calc(var(--nav-h) + 0.9rem);
+    z-index: 20;
+    padding: 0.7rem 0 0.2rem;
+    background: linear-gradient(to top, var(--bg) 72%, transparent);
+  }
+}
+
+/* Make sure long content never forces sideways scrolling. */
+.stage,
+.capture,
+.read,
+.focus,
+.quiz,
+.listen {
+  min-width: 0;
+}
+.page-text,
+.focus-card,
+.caption {
+  overflow-wrap: anywhere;
+}
