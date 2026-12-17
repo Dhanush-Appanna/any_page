@@ -109,9 +109,8 @@ export function useSigner(opts: SignerOptions) {
             ? 'Camera permission was denied. Allow the camera and try again.'
             : name === 'NotFoundError'
               ? 'No camera was found.'
-              : e instanceof Error
-                ? e.message
-                : 'Could not start sign recognition.'
+              : 'The hand model could not be loaded. Check your internet connection, then close this and open it again.'
+        console.warn('Sign recognition did not start:', e)
         setView({ status: 'error', error: message, handSeen: false, label: null, progress: 0 })
       }
     }
