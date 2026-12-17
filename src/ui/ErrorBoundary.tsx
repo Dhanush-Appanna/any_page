@@ -1,3 +1,4 @@
+import { withBase } from '../site/base'
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { Logo } from './Icons'
 import '../site/site.css'
@@ -43,7 +44,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
               <button className="s-btn s-ghost" onClick={this.resetSettings}>
                 Reset settings and reload
               </button>
-              <a className="s-btn s-ghost" href="/">
+              <a className="s-btn s-ghost" href={withBase('/')}>
                 Go to the home page
               </a>
             </div>

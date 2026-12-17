@@ -1,6 +1,6 @@
 import { useEffect, useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from 'react'
 import { stripBase, withBase } from './base'
-import { legacyHashToPath, normalizePath, parseRoute, readDeepLink, type RouteName } from './routes'
+import { legacyHashToPath, normalizePath, parseRoute, readDeepLink, type DeepLink, type RouteName } from './routes'
 
 /**
  * A very small history-API router: real URLs like /app and /privacy (no "#/").
@@ -10,7 +10,7 @@ import { legacyHashToPath, normalizePath, parseRoute, readDeepLink, type RouteNa
 const NAV_EVENT = 'anypage:navigate'
 
 /** The deep-link flags the app reads on arrival. Same mechanism the site buttons always used. */
-const FLAG: Record<'lessons' | 'sign', string> = { lessons: 'anypage:open-lessons', sign: 'anypage:open-sign' }
+const FLAG: Record<DeepLink, string> = { lessons: 'anypage:open-lessons', sign: 'anypage:open-sign', sample: 'anypage:open-sample' }
 
 /** Turns "/app?open=lessons" into the flag the app understands, and removes the query so a refresh does not repeat it. */
 function consumeDeepLink(): void {
@@ -43,7 +43,7 @@ function scrollToHash(hash: string, smooth = false) {
 }
 
 /** `to` is a page address without the base path, for example "/app?open=lessons". */
-function navigate(to: string): void {
+export function navigate(to: string): void {
   const url = new URL(withBase(to), window.location.origin)
   const samePath = normalizePath(url.pathname) === normalizePath(window.location.pathname)
   const next = url.pathname + url.search + url.hash

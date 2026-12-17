@@ -90,10 +90,10 @@ export function legacyHashToPath(hash: string): string | null {
   return path || '/'
 }
 
-export type DeepLink = 'lessons' | 'sign'
+export type DeepLink = 'lessons' | 'sign' | 'sample'
 
-/** "/app?open=lessons" or "/app?open=sign" go straight to that feature. */
+/** "/app?open=lessons", "/app?open=sign" and "/app?open=sample" go straight to that feature. */
 export function readDeepLink(search: string): DeepLink | null {
   const v = new URLSearchParams(search).get('open')
-  return v === 'lessons' || v === 'sign' ? v : null
+  return v === 'lessons' || v === 'sign' || v === 'sample' ? v : null
 }

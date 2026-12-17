@@ -77,7 +77,6 @@
   height: 100%;
   padding: 1rem 1.1rem;
   border: 1.5px solid var(--line);
-  border-left: 6px solid var(--sc);
   border-radius: 14px;
   background: var(--panel);
   color: var(--text);

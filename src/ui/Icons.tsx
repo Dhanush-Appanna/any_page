@@ -148,15 +148,15 @@ export function Logo({ size = 32 }: { size?: number }) {
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#ffd45e" />
-          <stop offset="1" stopColor="#ff8a4c" />
+          <stop offset="1" stopColor="#ee6f5c" />
         </linearGradient>
       </defs>
       <rect width="48" height="48" rx="13" fill={`url(#${gradId})`} />
       <path d="M15 11h13l7 7v19a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2z" fill="#fff" />
       <path d="M28 11v5a2 2 0 0 0 2 2h5" fill="#ffe2b8" />
-      <rect x="17" y="24" width="14" height="2.6" rx="1.3" fill="#1b2540" />
-      <rect x="17" y="30" width="10" height="2.6" rx="1.3" fill="#1b2540" opacity=".55" />
-      <circle cx="35" cy="35" r="6" fill="#1b2540" />
+      <rect x="17" y="24" width="14" height="2.6" rx="1.3" fill="#1f3d4a" />
+      <rect x="17" y="30" width="10" height="2.6" rx="1.3" fill="#1f3d4a" opacity=".55" />
+      <circle cx="35" cy="35" r="6" fill="#1f3d4a" />
       <path d="m32.4 35 2 2 3.4-3.8" stroke="#ffd45e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
     </svg>
   )

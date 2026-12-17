@@ -1,6 +1,6 @@
 # Publishing AnyPage
 
-AnyPage is a static website plus three small API routes (`/api/analyze`, `/api/ask`, `/api/health`). You can host it two ways. Both serve the same pages, security headers and API.
+AnyPage is a static website plus three small API routes (`/api/analyze`, `/api/ask`, `/api/health`). You can host everything in one place (Netlify, Vercel or your own server), or put the website on GitHub Pages and only the API on one of the others.
 
 | | Vercel | Any server with Node 20.12+ |
 |---|---|---|
@@ -33,6 +33,24 @@ Set these as environment variables on your host (or in a `.env` file for `npm st
 
 Notes: unknown addresses show the app's "page not found" page with a real 404 status (Vercel serves the generated `404.html`). Vercel's request limit is 4.5 MB, so the API refuses photos larger than that with a clear message (the app already shrinks photos to about 1600 px first).
 
+## GitHub Pages
+
+1. In the repository: **Settings > Pages > Build and deployment > Source: GitHub Actions**. (Only the owner sees this. On a free GitHub plan the repository must be public.)
+2. Push to `main`. The workflow tests, builds and publishes to `https://<owner>.github.io/<repository>/`.
+
+That gives a complete site without AI. The app says plainly that reading new photos is switched off and opens on the lessons.
+
+**To switch photo reading on:**
+
+1. Deploy this same repository to Netlify or Vercel with `GEMINI_API_KEY` set there, plus `ALLOWED_ORIGINS=https://<owner>.github.io` (no path at the end).
+2. Open `https://<that address>/api/health`. You should see `{"ok":true,"ai":true}`.
+3. On GitHub: **Settings > Secrets and variables > Actions > Variables**, add `VITE_API_URL` = `https://<that address>`.
+4. Run the workflow again (**Actions > Test and publish to GitHub Pages > Run workflow**).
+
+Never put the Gemini key in a GitHub variable or in the site: everything on GitHub Pages can be read by anyone. `ALLOWED_ORIGINS` stops other websites using the API from a browser, but it is not a login, so also set a quota in your Google account.
+
+GitHub Pages cannot send security headers. The build adds the content security policy as a tag instead; the other headers apply only on the other hosts.
+
 ## 3. Your own server
 
 ```bash
@@ -57,19 +75,21 @@ npm start              # http://localhost:8080
 ## 5. What has been checked
 
 Checked on this machine:
-- 339 automated tests, including the production server (pages, 404s, redirects, security headers, caching, compression, path traversal, API errors, rate limiting) and a check that `vercel.json` matches the server's headers and page list.
+- 381 automated tests, including the production server (pages, 404s, redirects, security headers, caching, compression, path traversal, API errors, rate limiting) and a check that `vercel.json` matches the server's headers and page list.
 - The production build running under the strict Content-Security-Policy: pages, a lesson in every mode, deep links, and the hand-tracking engine starting (WebAssembly) with no policy violations.
 - A real photo analysed end to end through the production server.
 - Automated accessibility checks (axe-core, WCAG 2.2 AA rules plus best practice) on every page and the main app screens, in normal and Calm mode, with no failures. Axe cannot judge text over gradients, so those few places were checked by hand.
 - Keyboard use of the site (skip link, focus order, menu with Escape).
 
+- The GitHub Pages build, on a local server that behaves like GitHub Pages: every page, all 15 lessons in all four modes, all nine profiles, offline use after the first visit, 150% text on a small phone, and axe-core on each screen.
+
 **Not** checked here, so check them yourself:
-- A real Vercel deployment.
-- The service worker (offline use and "install app"). The built-in browser pane used for testing refuses to load service workers, including on Vite's own preview server, so this could not be exercised.
+- A real Vercel or Netlify deployment, and the site on GitHub Pages talking to an API on another address.
+- "Install app" on a real phone.
 - The camera, microphone, voice input and sign recognition on a real device.
 - Screen readers (NVDA, JAWS, VoiceOver, TalkBack).
 - Social-share previews (they need a public address) and search-engine indexing.
 
 ## 6. Regenerating icons
 
-The icons and the share image come from the logo in `scripts/make-assets.mjs`. If you change the logo, run `npm run assets`. (It uses Windows fonts for the share image's text; edit the font list for other systems.)
+The icons and the share image come from the logo in `scripts/make-assets.mjs`. If you change the logo, run `npm run assets`.

@@ -1,5 +1,9 @@
 # AnyPage
 
+![AnyPage: any page, your way](public/og-image.png)
+
+**Live site:** https://dhanush-appanna.github.io/any_page/ (published from `main` by GitHub Actions)
+
 Point your phone at any study material and get it in the form you can use.
 
 One photo becomes one structured **Page Model**; four **lenses** present it four ways:
@@ -43,7 +47,7 @@ Every lesson is turned into the same page model a camera photo produces, so it w
 
 ## Who it is for: profiles and settings
 
-On first opening, **Who is AnyPage for?** lists eight labelled profiles: Blind or low vision, Deaf or hard of hearing, Non-speaking or speech difficulty, Limb difference or motor needs, ADHD, Dyslexia, Autism or sensory sensitivity, and Learning or intellectual disability. Each picks the right mode and applies the settings that usually help (for example Dyslexia turns on the easy font, wide spacing, reading line and a cream background). Switching profile replaces the previous preset; nothing stacks up.
+On first opening, **Who is AnyPage for?** lists nine labelled profiles: Blind or low vision, Deaf or hard of hearing, Non-speaking or speech difficulty, Limb difference or motor needs, ADHD, Dyslexia, Autism or sensory sensitivity, Learning or intellectual disability, and Anxiety or worry. Each picks the right mode and applies the settings that usually help (for example Dyslexia turns on the easy font, wide spacing, reading line and a cream background). Switching profile replaces the previous preset; nothing stacks up.
 
 **Settings** (top bar, every screen) has about 26 controls in nine groups: profile; display (text size, spacing, easy font, high contrast, background tint, button size); motion, sound and vibration (Calm mode); reading aloud (language, voice, speed, auto-read, read-along); input (voice on/off, sign hold time, sign sensitivity); quiz (tries, hints); Focus (sentences per step, Easy Read, reading line, key-word pictures, auto sprint); Read; and data (clear saved pages, reset).
 
@@ -82,7 +86,19 @@ AnyPage is a complete website: a home page, the app at `/app`, and Privacy, Term
 npm run build && npm run build:server && npm start    # production server on http://localhost:8080
 ```
 
-Or deploy to Vercel (`vercel.json` is ready). **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** has the settings, both hosting options, a checklist to complete before real students use it, and an honest list of what has and has not been verified.
+### GitHub Pages
+
+Every push to `main` runs the tests, builds the site and publishes it (`.github/workflows/pages.yml`). Switch it on once: **Settings > Pages > Source: GitHub Actions**.
+
+GitHub Pages only serves files, so it cannot hold the Gemini key. The lessons, the sample page, all four modes and offline use work there as they are. To read new photos too, host the API on Netlify or Vercel and point the site at it; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#github-pages).
+
+```bash
+npm run build:pages && npm run preview:pages   # the same build on your computer, at /any_page/
+```
+
+### Other hosts
+
+Or deploy to Vercel (`vercel.json` is ready) or Netlify (`netlify.toml` is ready). **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** has the settings, both hosting options, a checklist to complete before real students use it, and an honest list of what has and has not been verified.
 
 ## How it's built
 

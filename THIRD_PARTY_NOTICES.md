@@ -14,3 +14,7 @@ and the hold-to-commit logic was reworked (shorter hold, configurable).
 ## MediaPipe Tasks Vision
 `@mediapipe/tasks-vision` (Apache-2.0, Google). The hand landmarker model is fetched at runtime from
 Google's `storage.googleapis.com/mediapipe-models` and cached by the service worker.
+
+## Typefaces
+
+Bricolage Grotesque, Inter, Atkinson Hyperlegible and Noto Sans Devanagari are used under the SIL Open Font License 1.1 (https://openfontlicense.org), installed through Fontsource.

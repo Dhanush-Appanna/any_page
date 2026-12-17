@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from './router'
 import { CONTACT_EMAIL, LAST_UPDATED, OPERATOR } from './config'
 import { SITE_NAME } from './routes'
+import { GoLink } from './SiteChrome'
 import { withBase } from './base'
 
 type DocKey = 'privacy' | 'terms' | 'accessibility' | 'credits'
@@ -13,30 +14,26 @@ const TABS: { key: DocKey; label: string; to: string }[] = [
   { key: 'credits', label: 'Credits', to: '/credits' },
 ]
 
-const HERO: Record<DocKey, { title: string; intro: string; img: string; alt: string }> = {
+const HERO: Record<DocKey, { title: string; intro: string; img: string }> = {
   privacy: {
     title: 'Privacy',
     intro: 'No accounts, no trackers, and your pages stay on your device.',
     img: withBase('/images/capture-scan.jpg'),
-    alt: 'Hands framing a textbook page',
   },
   terms: {
     title: 'Terms',
     intro: 'Simple rules for using AnyPage safely.',
     img: withBase('/images/lessons-books.jpg'),
-    alt: 'School books and study icons',
   },
   accessibility: {
     title: 'Accessibility',
     intro: 'Built around WCAG 2.2 AA principles — flexible for every learner.',
     img: withBase('/images/calm-breathe.jpg'),
-    alt: 'Calm clouds and eucalyptus leaves',
   },
   credits: {
     title: 'Credits',
     intro: 'Open-source software, models, and fonts powering AnyPage.',
     img: withBase('/images/hero-study.jpg'),
-    alt: 'Student learning with AnyPage',
   },
 }
 
@@ -55,16 +52,15 @@ function InfoLayout({ active, children }: { active: DocKey; children: ReactNode 
   const h = HERO[active]
   return (
     <article className="doc">
-      <div className="container narrow">
-        <div className="doc-banner">
-          <img src={h.img} alt={h.alt} className="blend-bg" width={760} height={570} />
-          <div className="blend-scrim" aria-hidden="true" />
-          <div className="doc-banner-copy">
-            <h1>{h.title}</h1>
-            <p className="doc-intro">{h.intro}</p>
-            {active !== 'credits' && <p className="doc-updated">Updated {LAST_UPDATED}</p>}
-          </div>
+      <header className="panel doc-banner">
+        <div>
+          <h1>{h.title}</h1>
+          <p className="lead">{h.intro}</p>
+          {active !== 'credits' && <p className="doc-updated">Updated {LAST_UPDATED}</p>}
         </div>
+        <img src={h.img} alt="" width={760} height={567} />
+      </header>
+      <div className="container narrow">
 
         <nav className="doc-tabs" aria-label="Information pages">
           {TABS.map((t) => (
@@ -204,7 +200,7 @@ const CREDITS: { name: string; use: string; licence: string; href: string }[] = 
   { name: 'sign-language-translator', use: 'ASL alphabet model & normalization', licence: 'MIT', href: 'https://github.com/prabhnoorsinngh/sign-language-translator' },
   { name: 'Google Gemini API', use: 'Reads photos and answers questions', licence: 'Google API terms', href: 'https://ai.google.dev/gemini-api/terms' },
   { name: 'React, Vite, Zustand, Zod & idb-keyval', use: 'UI, bundling, state, validation & offline storage', licence: 'MIT / Apache-2.0', href: 'https://react.dev' },
-  { name: 'Inter, Atkinson Hyperlegible & Noto Devanagari', use: 'Accessible UI, low-vision & Hindi fonts', licence: 'SIL OFL 1.1', href: 'https://brailleinstitute.org/freefont' },
+  { name: 'Bricolage Grotesque, Inter, Atkinson Hyperlegible & Noto Devanagari', use: 'Headings, interface, low-vision reading and Hindi', licence: 'SIL OFL 1.1', href: 'https://brailleinstitute.org/freefont' },
 ]
 
 export function CreditsPage() {
@@ -230,24 +226,19 @@ export function CreditsPage() {
 
 export function NotFoundPage() {
   return (
-    <section className="doc notfound">
-      <div className="container narrow">
-        <div className="doc-banner centered">
-          <img src={withBase('/images/capture-scan.jpg')} alt="Hands framing a page" className="blend-bg" width={760} height={570} />
-          <div className="blend-scrim" aria-hidden="true" />
-          <div className="doc-banner-copy">
-            <h1>Page not found</h1>
-            <p className="doc-intro">Head back home or open AnyPage.</p>
-            <div className="hero-cta">
-              <Link className="s-btn s-primary" to="/">
-                Home
-              </Link>
-              <Link className="s-btn s-ghost" to="/app">
-                Open App
-              </Link>
-            </div>
+    <section className="doc">
+      <div className="panel doc-banner">
+        <div>
+          <h1>Page not found</h1>
+          <p className="lead">There is nothing at this address. The home page and the app are both one tap away.</p>
+          <div className="closing-actions">
+            <Link className="s-btn s-primary s-lg" to="/">
+              Go to the home page
+            </Link>
+            <GoLink to="/app">Open the app</GoLink>
           </div>
         </div>
+        <img src={withBase('/images/capture-scan.jpg')} alt="" width={760} height={567} />
       </div>
     </section>
   )

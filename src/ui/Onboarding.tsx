@@ -30,11 +30,11 @@ export function profileFromSpeech(t: string): Profile | null {
   return null
 }
 
-const MODE_CARDS: { id: Lens; label: string; sub: string; img: string; alt: string }[] = [
-  { id: 'listen', label: 'Listen', sub: 'Audio & voice', img: withBase('/images/mode-listen.jpg'), alt: 'Headphones with sound waves' },
-  { id: 'read', label: 'Read', sub: 'Text & diagrams', img: withBase('/images/mode-read.jpg'), alt: 'Highlighted book and concept map' },
-  { id: 'tap', label: 'Tap', sub: 'Big-button quiz', img: withBase('/images/mode-tap.jpg'), alt: 'Tablet with four large answer tiles' },
-  { id: 'focus', label: 'Focus', sub: 'Calm step by step', img: withBase('/images/mode-focus.jpg'), alt: 'Quiet desk with step cards' },
+const MODE_CARDS: { id: Lens; label: string; sub: string; img: string }[] = [
+  { id: 'listen', label: 'Listen', sub: 'Audio & voice', img: withBase('/images/mode-listen.jpg') },
+  { id: 'read', label: 'Read', sub: 'Text & diagrams', img: withBase('/images/mode-read.jpg') },
+  { id: 'tap', label: 'Tap', sub: 'Big-button quiz', img: withBase('/images/mode-tap.jpg') },
+  { id: 'focus', label: 'Focus', sub: 'Calm step by step', img: withBase('/images/mode-focus.jpg') },
 ]
 
 const LENS_LABEL: Record<Lens, string> = { listen: 'Listen', read: 'Read', tap: 'Tap', focus: 'Focus' }
@@ -103,9 +103,8 @@ export function Onboarding({ onDone }: { onDone: () => void; onOpenSign?: () => 
 
         <div className="lens-art-grid" role="group" aria-label="Choose a learning mode">
           {MODE_CARDS.map((m) => (
-            <button key={m.id} className="lens-art-card blended" data-lens={m.id} onClick={() => pickLens(m.id)}>
-              <img src={m.img} alt={m.alt} className="blend-bg" width={720} height={540} />
-              <span className="blend-scrim" aria-hidden="true" />
+            <button key={m.id} className="lens-art-card" data-lens={m.id} onClick={() => pickLens(m.id)}>
+              <img src={m.img} alt="" width={720} height={538} />
               <span className="lens-art-foot">
                 <span className="pick-icon">
                   <LensIcon lens={m.id} size={20} />

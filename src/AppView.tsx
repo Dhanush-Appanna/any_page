@@ -3,6 +3,7 @@ import { usePrefs, type Lens } from './shared/prefs'
 import { stopSpeaking } from './shared/speech'
 import { profileById } from './shared/profiles'
 import type { SavedPage } from './core/cache'
+import { demoPage } from './core/pipeline'
 import { Onboarding } from './ui/Onboarding'
 import { LensSwitcher } from './ui/LensSwitcher'
 import { SettingsPanel } from './ui/SettingsPanel'
@@ -59,6 +60,20 @@ export default function AppView() {
       /* storage unavailable */
     }
     if (flagged && !usePrefs.getState().lens) usePrefs.getState().set({ lens: 'read' })
+  }, [])
+
+  // "Open the sample page": the bundled page, in whichever mode was chosen (Read if none was).
+  useEffect(() => {
+    let flagged = false
+    try {
+      flagged = sessionStorage.getItem('anypage:open-sample') === '1'
+      sessionStorage.removeItem('anypage:open-sample')
+    } catch {
+      /* storage unavailable */
+    }
+    if (!flagged) return
+    if (!usePrefs.getState().lens) usePrefs.getState().set({ lens: 'read' })
+    setPage(demoPage())
   }, [])
 
   // Going back to the profile picker closes any open panels.

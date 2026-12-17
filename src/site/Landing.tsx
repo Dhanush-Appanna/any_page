@@ -1,162 +1,210 @@
+import { useState, type FormEvent } from 'react'
 import { usePrefs } from '../shared/prefs'
+import { PROFILES, profileById } from '../shared/profiles'
 import { LESSON_CLASS_RANGE, LESSON_COUNT, LESSON_SUBJECTS } from '../lessons/meta'
-import { I, LensIcon } from '../ui/Icons'
-import { Link } from './router'
-import { SiteShell } from './SiteChrome'
-import './site.css'
+import { I } from '../ui/Icons'
 import { withBase } from './base'
+import { AI_AVAILABLE } from './config'
+import { PageDemo } from './PageDemo'
+import { Link, navigate } from './router'
+import { GoLink, SiteShell } from './SiteChrome'
 
-const CLASS_RANGE = `Classes ${LESSON_CLASS_RANGE.min}–${LESSON_CLASS_RANGE.max}`
+const CLASS_RANGE = `Classes ${LESSON_CLASS_RANGE.min} to ${LESSON_CLASS_RANGE.max}`
 
-const MODES = [
+const FACTS = [
+  { icon: 'sliders', value: '4 modes', label: 'for the same page' },
+  { icon: 'book', value: `${LESSON_COUNT} lessons`, label: `across ${LESSON_SUBJECTS.length} subjects` },
+  { icon: 'card', value: `${PROFILES.length} profiles`, label: 'set everything up for you' },
+] as const
+
+const STEPS = [
+  { icon: 'book', name: 'Step one', title: 'Open a page', text: AI_AVAILABLE
+      ? 'Photograph a textbook, worksheet or whiteboard, or choose a lesson that is already there.'
+      : 'Choose one of the built-in lessons, or open the sample page to see what happens to a photographed textbook.' },
+  { icon: 'sliders', name: 'Step two', title: 'Choose how it reaches you', text: 'Hear it, read it, tap through it, or take it one step at a time. Change your mind whenever you like.' },
+  { icon: 'check', name: 'Step three', title: 'Ask and check', text: 'Ask about the page by voice, typing or finger-spelling, then try a quiz with no timer and no score to lose.' },
+] as const
+
+const SUPPORTS = [
   {
-    id: 'listen' as const,
-    name: 'Listen',
-    who: 'Blind · Audio',
-    text: 'Reads aloud, describes diagrams, answers voice questions.',
-    img: withBase('/images/mode-listen.jpg'),
-    alt: 'Headphones with sound waves rising from a book',
+    id: 'lessons',
+    to: '/app?open=lessons',
+    img: withBase('/images/lessons-books.jpg'),
+    title: 'Lessons, ready to open',
+    text: `${CLASS_RANGE}, from fractions to the food chain. They keep working without internet.`,
+    cta: 'Browse lessons',
   },
   {
-    id: 'read' as const,
-    name: 'Read',
-    who: 'Deaf · Visual',
-    text: 'Clear text, key terms, concept maps, and live board.',
-    img: withBase('/images/mode-read.jpg'),
-    alt: 'Open book with highlighted text and concept map bubbles',
+    id: 'sign',
+    to: '/app?open=sign',
+    img: withBase('/images/sign-hands.jpg'),
+    title: 'Ask by signing',
+    text: 'Finger-spell a question in ASL. The camera video is read on your device and never sent anywhere.',
+    cta: 'Try the sign camera',
   },
   {
-    id: 'tap' as const,
-    name: 'Tap',
-    who: 'Motor · Big tiles',
-    text: 'Large quiz tiles with voice, ASL sign, and switch scan.',
-    img: withBase('/images/mode-tap.jpg'),
-    alt: 'Tablet displaying four rounded pastel answer tiles',
-  },
-  {
-    id: 'focus' as const,
-    name: 'Focus',
-    who: 'ADHD · Dyslexia',
-    text: 'One calm step at a time with easy font and reading ruler.',
-    img: withBase('/images/mode-focus.jpg'),
-    alt: 'Calm study desk with lamp and neat stacked step cards',
+    id: 'calm',
+    to: '/app',
+    img: withBase('/images/calm-breathe.jpg'),
+    title: 'Pause when it is too much',
+    text: 'One button quietens the screen, offers slow breathing, and makes everything simpler.',
+    cta: 'Open the app',
   },
 ]
 
 const FAQ = [
-  ['Do I need an account?', 'No. Everything stays saved on your device.'],
-  ['Does it work offline?', 'All 15 lessons and saved pages open offline.'],
-  ['What happens to photos?', 'Photos are read by Google Gemini and never saved on our server.'],
+  ['Do I need an account?', 'No. There is no sign-in. Your settings, saved pages and progress stay in your own browser.'],
+  ['Does it work without internet?', `Yes, after the first visit. All ${LESSON_COUNT} lessons, the sample page and anything you have saved open offline. Reading a new photo needs a connection.`],
+  [
+    'What happens to my photos?',
+    AI_AVAILABLE
+      ? 'The photo is shrunk on your device and sent to Google Gemini to be read. Our server does not keep it. Please do not photograph private documents.'
+      : 'Reading new photos is not switched on for this site, so nothing is uploaded. You can open the sample page to see how a scanned page works.',
+  ],
+  ['Can I trust what it says?', 'Check anything important with a teacher. The AI can misread handwriting or diagrams, and the lessons are our own study notes, not official textbooks.'],
+  ['Which phones and browsers work best?', 'Chrome on Android or a computer gives you everything. On iPhone, speaking a question may not work, but typing it always does.'],
 ]
 
-export function Landing() {
-  const chooseMode = (lens: (typeof MODES)[number]['id']) => {
-    usePrefs.getState().set({ lens, profile: null })
+/** "How do you learn best?": applies the matching profile, then opens the app already set up. */
+function ProfileChooser() {
+  const [id, setId] = useState('')
+  const open = (e: FormEvent) => {
+    e.preventDefault()
+    const p = profileById(id)
+    if (p) usePrefs.getState().applyProfile(p.id, p.lens, p.settings)
+    navigate('/app')
   }
+  return (
+    <form className="chooser" onSubmit={open}>
+      <label className="chooser-field">
+        <span className="sr-only">Set AnyPage up for</span>
+        <select value={id} onChange={(e) => setId(e.target.value)}>
+          <option value="">Set it up for…</option>
+          {PROFILES.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button className="s-btn s-primary s-lg" type="submit">
+        Open AnyPage
+      </button>
+    </form>
+  )
+}
 
+export function Landing() {
   return (
     <SiteShell>
-      <section className="hero">
-        <div className="container">
-          <div className="hero-stage">
-            <img
-              src={withBase('/images/hero-study.jpg')}
-              alt="Student pointing a phone camera at an open book"
-              className="hero-bg"
-              width={960}
-              height={720}
-            />
-            <div className="hero-scrim" aria-hidden="true" />
-            <div className="hero-copy">
-              <h1>Any page, your way.</h1>
-              <p className="hero-sub">
-                Snap a textbook page or open a lesson. Learn by listening, reading, tapping, or taking one calm step at a time.
-              </p>
-              <div className="hero-cta">
-                <Link className="s-btn s-primary s-lg" to="/app">
-                  Open AnyPage <I n="arrow" size={18} />
-                </Link>
-              </div>
-              <p className="hero-meta">Free · No sign-in · Works offline</p>
-            </div>
-          </div>
+      <section className="panel hero">
+        <div className="hero-copy">
+          <h1>Any page, your way.</h1>
+          <p className="lead">
+            AnyPage turns a textbook page into something you can hear, read, tap or take one calm step at a time. Built for students whose textbooks were not built for them.
+          </p>
+          <ProfileChooser />
+          <ul className="ticks">
+            {['Free', 'No sign-in', 'Lessons work offline'].map((t) => (
+              <li key={t}>
+                <I n="check" size={20} /> {t}
+              </li>
+            ))}
+          </ul>
         </div>
+        <img className="hero-art" src={withBase('/images/hero-study.jpg')} alt="A student points a phone at an open textbook, and headphones, diagrams and big buttons rise out of the page" width={960} height={717} />
+      </section>
+
+      <section className="panel start-band">
+        <div>
+          <h2>Not sure where to start?</h2>
+          <p>Open our sample page and switch between all four modes. There is nothing to photograph.</p>
+        </div>
+        <GoLink to="/app?open=sample">Open the sample page</GoLink>
       </section>
 
       <section id="modes" className="section">
         <div className="container">
           <header className="section-head">
-            <h2>Four ways to learn</h2>
-            <p className="section-sub">Click any mode to jump straight in.</p>
+            <h2>One page, four ways in</h2>
+            <p>This is the same textbook page each time. Choose a mode to see what changes.</p>
           </header>
-          <div className="mode-grid">
-            {MODES.map((m) => (
-              <Link
-                key={m.id}
-                to="/app"
-                className="mode-card blended"
-                data-lens={m.id}
-                onClick={() => chooseMode(m.id)}
-              >
-                <img src={m.img} alt={m.alt} className="blend-bg" width={720} height={540} loading="lazy" />
-                <div className="blend-scrim" aria-hidden="true" />
-                <div className="mode-body">
-                  <div className="mode-top">
-                    <span className="mode-icon">
-                      <LensIcon lens={m.id} size={20} />
-                    </span>
-                    <div>
-                      <h3>{m.name}</h3>
-                      <p className="mode-who">{m.who}</p>
-                    </div>
-                  </div>
-                  <p>{m.text}</p>
+          <PageDemo />
+        </div>
+      </section>
+
+      <section className="panel facts" aria-label="AnyPage in numbers">
+        <ul>
+          {FACTS.map((f) => (
+            <li key={f.value}>
+              <I n={f.icon} size={44} />
+              <p>
+                <strong>{f.value}</strong>
+                {f.label}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="lessons" className="section">
+        <div className="container">
+          <header className="section-head">
+            <h2>Help that is already built in</h2>
+          </header>
+          <div className="support-grid">
+            {SUPPORTS.map((s) => (
+              <article key={s.id} id={s.id === 'lessons' ? undefined : s.id} className="support">
+                <div className="support-art">
+                  <img src={s.img} alt="" width={760} height={567} loading="lazy" />
                 </div>
-              </Link>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <GoLink to={s.to}>{s.cta}</GoLink>
+              </article>
             ))}
-          </div>
-
-          <div className="feature-pair" id="lessons">
-            <Link to="/app?open=lessons" className="feature-blend" id="lessons-card">
-              <img src={withBase('/images/lessons-books.jpg')} alt="Stacked school notebooks and science icons" className="blend-bg" width={760} height={570} loading="lazy" />
-              <div className="blend-scrim" aria-hidden="true" />
-              <div className="feature-blend-body">
-                <h3>{LESSON_COUNT} offline lessons</h3>
-                <p>{CLASS_RANGE} across {LESSON_SUBJECTS.length} subjects.</p>
-                <span className="inline-go">
-                  Browse lessons <I n="arrow" size={16} />
-                </span>
-              </div>
-            </Link>
-
-            <Link to="/app?open=sign" className="feature-blend" id="sign">
-              <img src={withBase('/images/sign-hands.jpg')} alt="Hands signing in front of a tablet" className="blend-bg" width={760} height={570} loading="lazy" />
-              <div className="blend-scrim" aria-hidden="true" />
-              <div className="feature-blend-body">
-                <h3>Sign to ask &amp; answer</h3>
-                <p>Private on-device ASL recognition via camera.</p>
-                <span className="inline-go">
-                  Try sign camera <I n="arrow" size={16} />
-                </span>
-              </div>
-            </Link>
           </div>
         </div>
       </section>
 
-      <section id="faq" className="section soft">
+      <section id="how" className="panel how">
+        <h2>How it works</h2>
+        <ol>
+          {STEPS.map((s) => (
+            <li key={s.name}>
+              <span className="step-tag">{s.name}</span>
+              <h3>
+                <I n={s.icon} size={30} /> {s.title}
+              </h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="faq" className="section">
         <div className="container narrow">
           <header className="section-head">
-            <h2>Quick answers</h2>
+            <h2>Questions people ask</h2>
           </header>
           <div className="faq">
-            {FAQ.map(([q, a]) => (
-              <details key={q}>
+            {FAQ.map(([q, a], i) => (
+              <details key={q} open={i === 0}>
                 <summary>{q}</summary>
                 <p>{a}</p>
               </details>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="panel closing">
+        <h2>Open a page and see.</h2>
+        <div className="closing-actions">
+          <Link className="s-btn s-primary s-lg" to="/app">
+            Open AnyPage
+          </Link>
+          <GoLink to="/app?open=lessons">Browse lessons</GoLink>
         </div>
       </section>
     </SiteShell>

@@ -52,9 +52,10 @@ describe('old links and deep links', () => {
     expect(legacyHashToPath('#how')).toBeNull()
     expect(legacyHashToPath('')).toBeNull()
   })
-  it('reads ?open= only for the two known features', () => {
+  it('reads ?open= only for the known features', () => {
     expect(readDeepLink('?open=lessons')).toBe('lessons')
     expect(readDeepLink('?open=sign')).toBe('sign')
+    expect(readDeepLink('?open=sample')).toBe('sample')
     expect(readDeepLink('?open=evil')).toBeNull()
     expect(readDeepLink('')).toBeNull()
     expect(readDeepLink('?x=1&open=sign')).toBe('sign')
