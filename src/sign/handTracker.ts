@@ -1,8 +1,9 @@
 import type { HandLandmarker } from '@mediapipe/tasks-vision'
+import { withBase } from '../site/base'
 
 /** Google's official float16 hand landmark model. Loaded at runtime and cached by the service worker. */
 const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'
-const WASM_BASE = '/mediapipe/wasm'
+const WASM_BASE = withBase('/mediapipe/wasm')
 
 export interface Connection {
   start: number

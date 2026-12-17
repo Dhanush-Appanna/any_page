@@ -1,3 +1,5 @@
+import { withBase } from '../site/base'
+
 /**
  * Tiny dependency-free evaluator for the upstream Keras/TF.js sign model:
  * Dense(63→128, relu) → Dense(128→64, relu) → Dense(64→28, softmax).
@@ -88,7 +90,7 @@ export interface SignModel {
 let cached: Promise<SignModel> | null = null
 
 /** Load model.json + weights + labels from `base` (default /sign/model). Cached after first success. */
-export function loadSignModel(base = '/sign/model'): Promise<SignModel> {
+export function loadSignModel(base = withBase('/sign/model')): Promise<SignModel> {
   cached ??= (async () => {
     const [manifest, labels] = await Promise.all([
       fetch(`${base}/model.json`).then((r) => {

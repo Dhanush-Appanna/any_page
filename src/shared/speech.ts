@@ -72,14 +72,6 @@ export function stopSpeaking() {
   if (ttsSupported) speechSynthesis.cancel()
 }
 
-export function pauseSpeaking() {
-  if (ttsSupported) speechSynthesis.pause()
-}
-
-export function resumeSpeaking() {
-  if (ttsSupported) speechSynthesis.resume()
-}
-
 // ---------- recognition ----------
 interface Recognizer {
   lang: string

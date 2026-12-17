@@ -5,6 +5,7 @@ import { listen, speak, sttSupported, ttsSupported, stopSpeaking } from '../shar
 import { chime } from '../shared/earcons'
 import { Link } from '../site/router'
 import { I, LensIcon, Logo } from './Icons'
+import { withBase } from '../site/base'
 
 const OPTIONS_SPEECH =
   'Welcome to AnyPage. Who is this for? ' +
@@ -30,10 +31,10 @@ export function profileFromSpeech(t: string): Profile | null {
 }
 
 const MODE_CARDS: { id: Lens; label: string; sub: string; img: string; alt: string }[] = [
-  { id: 'listen', label: 'Listen', sub: 'Audio & voice', img: '/images/mode-listen.jpg', alt: 'Headphones with sound waves' },
-  { id: 'read', label: 'Read', sub: 'Text & diagrams', img: '/images/mode-read.jpg', alt: 'Highlighted book and concept map' },
-  { id: 'tap', label: 'Tap', sub: 'Big-button quiz', img: '/images/mode-tap.jpg', alt: 'Tablet with four large answer tiles' },
-  { id: 'focus', label: 'Focus', sub: 'Calm step by step', img: '/images/mode-focus.jpg', alt: 'Quiet desk with step cards' },
+  { id: 'listen', label: 'Listen', sub: 'Audio & voice', img: withBase('/images/mode-listen.jpg'), alt: 'Headphones with sound waves' },
+  { id: 'read', label: 'Read', sub: 'Text & diagrams', img: withBase('/images/mode-read.jpg'), alt: 'Highlighted book and concept map' },
+  { id: 'tap', label: 'Tap', sub: 'Big-button quiz', img: withBase('/images/mode-tap.jpg'), alt: 'Tablet with four large answer tiles' },
+  { id: 'focus', label: 'Focus', sub: 'Calm step by step', img: withBase('/images/mode-focus.jpg'), alt: 'Quiet desk with step cards' },
 ]
 
 const LENS_LABEL: Record<Lens, string> = { listen: 'Listen', read: 'Read', tap: 'Tap', focus: 'Focus' }

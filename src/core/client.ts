@@ -1,9 +1,11 @@
+import { AI_AVAILABLE, API_URL } from '../site/config'
 import { parsePageModel, type PageModel } from './pageModel'
 
-async function post<T>(url: string, body: unknown): Promise<T> {
+async function post<T>(path: string, body: unknown): Promise<T> {
+  if (!AI_AVAILABLE) throw new Error('Reading new photos is not switched on for this site. The sample page and every built-in lesson work fully.')
   let res: Response
   try {
-    res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+    res = await fetch(API_URL + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
   } catch {
     throw new Error('No internet connection. Open a saved page or try a demo page.')
   }

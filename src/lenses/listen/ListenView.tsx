@@ -10,6 +10,7 @@ import { chime, playSequence } from '../../shared/earcons'
 import { haptic } from '../../shared/haptics'
 import { announce, introText, spellOut, summaryText, termsText } from './narrator'
 import { I } from '../../ui/Icons'
+import { withBase } from '../../site/base'
 
 type Status = 'idle' | 'reading' | 'paused' | 'listening' | 'thinking'
 
@@ -303,7 +304,7 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
         <div className="pulse" aria-hidden="true" />
         {(status === 'idle' || status === 'paused') && (
           <>
-            <img src="/images/mode-listen.jpg" alt="" className="blend-bg blend-soft" width={720} height={540} />
+            <img src={withBase('/images/mode-listen.jpg')} alt="" className="blend-bg blend-soft" width={720} height={540} />
             <div className="blend-panel-scrim" aria-hidden="true" />
           </>
         )}

@@ -7,6 +7,7 @@ import http, { type IncomingMessage, type ServerResponse } from 'node:http'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
+import { corsHeaders } from './cors'
 import { handle, type ApiRoute } from './routes'
 import { HSTS, SECURITY_HEADERS, cacheControlFor } from './headers'
 import { normalizePath, parseRoute } from '../src/site/routes'
@@ -74,7 +75,7 @@ export function createAppServer(opts: ServerOptions): http.Server {
   }
 
   const sendJson = (req: IncomingMessage, res: ServerResponse, status: number, body: unknown, extra: Record<string, string> = {}) =>
-    send(req, res, status, JSON.stringify(body), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...extra })
+    send(req, res, status, JSON.stringify(body), { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...corsHeaders(req.headers.origin, opts.env.ALLOWED_ORIGINS), ...extra })
 
   /**
    * Reads a request body up to the limit. Past the limit it stops collecting (and resolves null) but keeps draining,
@@ -112,6 +113,7 @@ export function createAppServer(opts: ServerOptions): http.Server {
     const name = pathname.slice('/api/'.length) as ApiRoute
     if (!(name in API_METHOD)) return sendJson(req, res, 404, { error: 'Not found.' })
     const want = API_METHOD[name]
+    if (req.method === 'OPTIONS') return send(req, res, 204, '', corsHeaders(req.headers.origin, opts.env.ALLOWED_ORIGINS))
     if (req.method !== want) return sendJson(req, res, 405, { error: `${want} only.` }, { Allow: want })
     let body: unknown = {}
     if (want === 'POST') {

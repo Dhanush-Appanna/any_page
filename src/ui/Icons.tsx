@@ -43,46 +43,10 @@ export function LensIcon({ lens, size }: { lens: Lens; size?: number }) {
   return <Svg size={size}>{PATHS[lens]}</Svg>
 }
 
-export function LeafIcon({ size }: { size?: number }) {
-  return (
-    <Svg size={size}>
-      <path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15" />
-      <path d="M5 19c2-4 5-7 9-9" />
-    </Svg>
-  )
-}
-
 export function PlusIcon({ size }: { size?: number }) {
   return (
     <Svg size={size}>
       <path d="M12 5v14M5 12h14" />
-    </Svg>
-  )
-}
-
-export function ImageIcon({ size }: { size?: number }) {
-  return (
-    <Svg size={size}>
-      <rect x="3" y="4" width="18" height="16" rx="3" />
-      <circle cx="9" cy="10" r="1.6" />
-      <path d="m21 16-5-5-8 8" />
-    </Svg>
-  )
-}
-
-export function SparkIcon({ size }: { size?: number }) {
-  return (
-    <Svg size={size}>
-      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" />
-    </Svg>
-  )
-}
-
-export function MicIcon({ size }: { size?: number }) {
-  return (
-    <Svg size={size}>
-      <rect x="9" y="3" width="6" height="11" rx="3" />
-      <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
     </Svg>
   )
 }

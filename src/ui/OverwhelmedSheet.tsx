@@ -4,6 +4,7 @@ import { stopSpeaking } from '../shared/speech'
 import { overwhelmContext, simplerPatch } from './overwhelm'
 import { GROUNDING_STEPS } from './grounding'
 import { I } from './Icons'
+import { withBase } from '../site/base'
 
 const PHASES = [
   { label: 'Breathe in', grow: true },
@@ -119,7 +120,7 @@ export function OverwhelmedSheet({ onClose }: { onClose: () => void }) {
       <div ref={ref} className="dialog ow" role="dialog" aria-modal="true" aria-labelledby="ow-title" tabIndex={-1} onClick={(e) => e.stopPropagation()}>
         {stage === 'rest' ? (
           <div className="ow-rest visual-blend-card">
-            <img src="/images/calm-breathe.jpg" alt="" className="blend-bg blend-soft" width={720} height={540} />
+            <img src={withBase('/images/calm-breathe.jpg')} alt="" className="blend-bg blend-soft" width={720} height={540} />
             <div className="blend-panel-scrim" aria-hidden="true" />
             <div className="blend-copy">
               <h2 id="ow-title">Take a breath.</h2>

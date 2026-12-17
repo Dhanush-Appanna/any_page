@@ -121,9 +121,6 @@ body[data-contrast='on'] .choose-tools .s-btn {
   border: 2px solid #fff;
   color: #fff;
 }
-body[data-contrast='on'] :is(.pick-blurb, .pick-who, .choose-sub, .fineprint, .choose-back, .choose-brand) {
-  color: #fff;
-}
 body[data-contrast='on'] .pick-icon {
   background: #ffe600 !important;
   color: #000 !important;

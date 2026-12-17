@@ -2,10 +2,11 @@ import { analyzePhoto } from './client'
 import { hashBase64, loadPage, savePage, type SavedPage } from './cache'
 import { parsePageModel } from './pageModel'
 import { downscale } from '../capture/downscale'
+import { withBase } from '../site/base'
 import demoModel from '../demo/fixtures/foodchain.json'
 
-export const DEMO_ID = 'demo-foodchain'
-export const DEMO_IMAGE = '/demo/foodchain.svg'
+const DEMO_ID = 'demo-foodchain'
+const DEMO_IMAGE = withBase('/demo/foodchain.svg')
 
 /** Turn a photo into a Page Model. Same photo + language is served from the local cache, not the API. */
 export async function processPhoto(

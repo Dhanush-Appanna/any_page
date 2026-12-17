@@ -8,6 +8,7 @@ import { SiteShell } from './site/SiteChrome'
 import { useHashScroll, useRoute } from './site/router'
 import { documentTitle, usePageMeta } from './site/meta'
 import { HOME_JSON_LD } from './site/structuredData'
+import { withBase } from './site/base'
 import type { RouteName } from './site/routes'
 
 const loadApp = () => import('./AppView')
@@ -77,7 +78,7 @@ export function App() {
   useEffect(() => {
     if (route === 'app') return
     const warm = (e: Event) => {
-      if ((e.target as Element | null)?.closest?.('a[href^="/app"]')) void loadApp()
+      if ((e.target as Element | null)?.closest?.(`a[href^="${withBase('/app')}"]`)) void loadApp()
     }
     const events = ['pointerover', 'pointerdown', 'focusin'] as const
     for (const ev of events) document.addEventListener(ev, warm, { passive: true })

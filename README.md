@@ -116,6 +116,3 @@ Stage insurance: the demo page and its Q&A work with no network and no API key.
 - **AI can be wrong** about diagrams and math. Pages carry `warnings`, figures carry `confidence`, and the tutor is told to say "I'm not certain" rather than guess. Test with real pages before trusting it.
 - The framing-coach thresholds (`SHARP_MIN`, `EDGE_COVER`) were tuned on synthetic frames; tune them on your phone's camera. If a camera never reports "sharp", auto-capture accepts steady footage after ~6 s so nobody gets stuck.
 - Involve blind, deaf and motor-impaired students and their teachers early; this repo is a prototype, not a validated assistive device.
-#   a n y _ p a g e  
- #   a n y _ p a g e  
- 

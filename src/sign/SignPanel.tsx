@@ -7,6 +7,7 @@ import { haptic } from '../shared/haptics'
 import { SignCamera } from './SignCamera'
 import { applySign } from './stabilizer'
 import { I } from '../ui/Icons'
+import { withBase } from '../site/base'
 
 /** One-tap phrases a non-speaking student can have said aloud straight away. */
 export const QUICK_PHRASES = ['Yes', 'No', 'Help, please', 'I need a break', 'Please repeat that', 'I do not understand', 'Thank you']
@@ -43,7 +44,7 @@ export default function SignPanel({ model, onClose }: { model?: PageModel; onClo
   return (
     <section className="sign-panel" aria-label="Sign language input">
       <div className="sign-head visual-blend-panel">
-        <img src="/images/sign-hands.jpg" alt="" className="blend-bg blend-soft" width={760} height={570} />
+        <img src={withBase('/images/sign-hands.jpg')} alt="" className="blend-bg blend-soft" width={760} height={570} />
         <div className="blend-panel-scrim" aria-hidden="true" />
         <div className="sign-title-wrap">
           <div>

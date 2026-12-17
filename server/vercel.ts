@@ -1,3 +1,4 @@
+import { corsHeaders } from './cors'
 import { handle, type ApiRoute } from './routes'
 
 /** Wraps the shared API handler as a Vercel serverless function. Set GEMINI_API_KEY (and optionally GEMINI_MODEL) in the project's environment variables. */
@@ -5,6 +6,8 @@ export function vercelHandler(route: ApiRoute) {
   const method = route === 'health' ? 'GET' : 'POST'
   return async function handler(req: any, res: any) {
     res.setHeader('Cache-Control', 'no-store')
+    for (const [k, v] of Object.entries(corsHeaders(req.headers.origin, process.env.ALLOWED_ORIGINS))) res.setHeader(k, v)
+    if (req.method === 'OPTIONS') return res.status(204).end()
     if (req.method !== method) {
       res.setHeader('Allow', method)
       return res.status(405).json({ error: `${method} only` })

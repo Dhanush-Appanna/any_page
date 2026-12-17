@@ -28,8 +28,7 @@ export function usePageMeta(route: RouteName, jsonLd?: object) {
   useEffect(() => {
     const info = routeInfo(route)
     const title = documentTitle(route)
-    const base = SITE_URL || window.location.origin
-    const url = route === 'notfound' ? '' : base + info.path
+    const url = route === 'notfound' ? '' : SITE_URL + info.path
 
     document.title = title
     setMeta('meta[name="description"]', 'content', info.description, metaTag('name', 'description'))

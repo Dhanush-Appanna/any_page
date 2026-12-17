@@ -269,10 +269,6 @@ body[data-lens='focus'] {
   font-size: 1.2rem;
   letter-spacing: -0.01em;
 }
-.brand-big {
-  font-size: 2rem;
-  justify-content: center;
-}
 .topbar-actions {
   display: flex;
   gap: var(--s-2);
@@ -394,11 +390,6 @@ body[data-lens='focus'] {
   background: radial-gradient(900px 500px at 15% -10%, rgba(79, 124, 255, 0.28), transparent 60%), radial-gradient(800px 480px at 100% 0%, rgba(245, 184, 46, 0.14), transparent 55%),
     radial-gradient(700px 500px at 50% 110%, rgba(122, 100, 240, 0.22), transparent 60%), var(--bg);
 }
-.welcome-inner {
-  width: 100%;
-  max-width: 760px;
-  text-align: center;
-}
 .welcome h1 {
   margin: 1rem 0 0.5rem;
   font-size: clamp(2rem, 7vw, 3.2rem);
@@ -410,28 +401,6 @@ body[data-lens='focus'] {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-.lede {
-  margin: 0 auto 1.4rem;
-  max-width: 34ch;
-  color: var(--muted);
-  font-size: 1.1rem;
-}
-.choose-label {
-  margin: 0 0 0.6rem;
-  font-weight: 800;
-  font-size: 1.05rem;
-}
-.choices {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.7rem;
-  text-align: left;
-}
-@media (min-width: 640px) {
-  .choices {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 .choice {
   display: flex;
@@ -458,56 +427,6 @@ body[data-lens='focus'] {
 .choice:active {
   transform: scale(0.99);
 }
-.choice-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
-  background: var(--lc);
-  color: var(--lc-ink);
-}
-.choice-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.choice-label {
-  font-size: 1.3rem;
-  font-weight: 800;
-  line-height: 1.15;
-}
-.choice-who {
-  color: var(--lc);
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-.choice-blurb {
-  margin-top: 0.15rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.35;
-}
-.choice-arrow {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 1.8rem;
-  line-height: 1;
-}
-.mic-btn {
-  margin-top: 1.1rem;
-}
-.mic-btn.is-listening {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-}
-.fineprint {
-  color: var(--muted);
-  font-size: 0.82rem;
-  max-width: 58ch;
-  margin: 1.4rem auto 0;
-}
 
 /* ---------- capture ---------- */
 .capture {
@@ -517,15 +436,6 @@ body[data-lens='focus'] {
   max-width: 640px;
   width: 100%;
   margin: 0 auto;
-}
-.capture-head h1 {
-  margin: 0.25rem 0 0.15rem;
-  font-size: clamp(1.6rem, 5vw, 2.2rem);
-  font-weight: 800;
-}
-.capture-head p {
-  margin: 0;
-  color: var(--muted);
 }
 .viewfinder {
   position: relative;
@@ -756,20 +666,6 @@ body[data-lens='focus'] {
   border-color: var(--accent);
   transform: translateY(-1px);
 }
-.action-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--accent) 20%, var(--panel-2));
-  color: var(--accent);
-}
-.action-icon.demo {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
 .action-text {
   display: flex;
   flex-direction: column;
@@ -778,28 +674,6 @@ body[data-lens='focus'] {
 .action-text small {
   color: var(--muted);
   font-size: 0.85rem;
-}
-.lang-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-3);
-  padding: 0.3rem 0.2rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-.lang-row select {
-  min-width: 0;
-  max-width: 100%;
-  min-height: 44px;
-  padding: 0 0.8rem;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  background: var(--panel);
-  color: var(--text);
-  font: inherit;
-  font-size: max(1rem, 16px);
 }
 .saved h2 {
   font-size: 1.05rem;
@@ -1046,12 +920,6 @@ body[data-lens='focus'] {
   background: color-mix(in srgb, var(--accent) 22%, var(--panel));
   font-weight: 700;
 }
-.gesture-hint {
-  z-index: 1;
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.88rem;
-}
 .listen-controls {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
@@ -1200,10 +1068,6 @@ body[data-lens='focus'] {
 .glossary dd {
   margin: 0 0 0.6em;
   color: var(--muted);
-}
-.read-footer {
-  margin: 2rem 0;
-  text-align: center;
 }
 .concept {
   margin: 1.2em 0;

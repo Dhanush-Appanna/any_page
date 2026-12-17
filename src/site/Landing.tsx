@@ -4,6 +4,7 @@ import { I, LensIcon } from '../ui/Icons'
 import { Link } from './router'
 import { SiteShell } from './SiteChrome'
 import './site.css'
+import { withBase } from './base'
 
 const CLASS_RANGE = `Classes ${LESSON_CLASS_RANGE.min}–${LESSON_CLASS_RANGE.max}`
 
@@ -13,7 +14,7 @@ const MODES = [
     name: 'Listen',
     who: 'Blind · Audio',
     text: 'Reads aloud, describes diagrams, answers voice questions.',
-    img: '/images/mode-listen.jpg',
+    img: withBase('/images/mode-listen.jpg'),
     alt: 'Headphones with sound waves rising from a book',
   },
   {
@@ -21,7 +22,7 @@ const MODES = [
     name: 'Read',
     who: 'Deaf · Visual',
     text: 'Clear text, key terms, concept maps, and live board.',
-    img: '/images/mode-read.jpg',
+    img: withBase('/images/mode-read.jpg'),
     alt: 'Open book with highlighted text and concept map bubbles',
   },
   {
@@ -29,7 +30,7 @@ const MODES = [
     name: 'Tap',
     who: 'Motor · Big tiles',
     text: 'Large quiz tiles with voice, ASL sign, and switch scan.',
-    img: '/images/mode-tap.jpg',
+    img: withBase('/images/mode-tap.jpg'),
     alt: 'Tablet displaying four rounded pastel answer tiles',
   },
   {
@@ -37,7 +38,7 @@ const MODES = [
     name: 'Focus',
     who: 'ADHD · Dyslexia',
     text: 'One calm step at a time with easy font and reading ruler.',
-    img: '/images/mode-focus.jpg',
+    img: withBase('/images/mode-focus.jpg'),
     alt: 'Calm study desk with lamp and neat stacked step cards',
   },
 ]
@@ -59,7 +60,7 @@ export function Landing() {
         <div className="container">
           <div className="hero-stage">
             <img
-              src="/images/hero-study.jpg"
+              src={withBase('/images/hero-study.jpg')}
               alt="Student pointing a phone camera at an open book"
               className="hero-bg"
               width={960}
@@ -117,7 +118,7 @@ export function Landing() {
 
           <div className="feature-pair" id="lessons">
             <Link to="/app?open=lessons" className="feature-blend" id="lessons-card">
-              <img src="/images/lessons-books.jpg" alt="Stacked school notebooks and science icons" className="blend-bg" width={760} height={570} loading="lazy" />
+              <img src={withBase('/images/lessons-books.jpg')} alt="Stacked school notebooks and science icons" className="blend-bg" width={760} height={570} loading="lazy" />
               <div className="blend-scrim" aria-hidden="true" />
               <div className="feature-blend-body">
                 <h3>{LESSON_COUNT} offline lessons</h3>
@@ -129,7 +130,7 @@ export function Landing() {
             </Link>
 
             <Link to="/app?open=sign" className="feature-blend" id="sign">
-              <img src="/images/sign-hands.jpg" alt="Hands signing in front of a tablet" className="blend-bg" width={760} height={570} loading="lazy" />
+              <img src={withBase('/images/sign-hands.jpg')} alt="Hands signing in front of a tablet" className="blend-bg" width={760} height={570} loading="lazy" />
               <div className="blend-scrim" aria-hidden="true" />
               <div className="feature-blend-body">
                 <h3>Sign to ask &amp; answer</h3>

@@ -10,7 +10,9 @@ import { haptic } from '../shared/haptics'
 import { speak, stopSpeaking } from '../shared/speech'
 import { Processing } from '../ui/Processing'
 import { LessonLibrary } from '../lessons/LessonLibrary'
+import { AI_AVAILABLE } from '../site/config'
 import { LESSON_COUNT } from '../lessons/meta'
+import { withBase } from '../site/base'
 
 const TICK_MS = 200
 
@@ -42,7 +44,7 @@ export function CaptureView({
   const [attempt, setAttempt] = useState(0)
   const [tab, setTab] = useState<'scan' | 'lessons'>(() => {
     try {
-      return sessionStorage.getItem('anypage:open-lessons') === '1' ? 'lessons' : 'scan'
+      return sessionStorage.getItem('anypage:open-lessons') === '1' || !AI_AVAILABLE ? 'lessons' : 'scan'
     } catch {
       return 'scan'
     }
@@ -221,6 +223,12 @@ export function CaptureView({
         <LessonLibrary onOpen={onPage} />
       ) : (
         <>
+          {!AI_AVAILABLE && (
+            <p className="capture-note" role="note">
+              Reading new photos is not switched on for this site. Open the sample page to see how a scanned page works.
+            </p>
+          )}
+
           {status === 'reading' && <Processing onCancel={cancel} />}
 
           {status === 'error' && (
@@ -262,7 +270,7 @@ export function CaptureView({
           {status !== 'reading' && (
             <div className="capture-actions two">
               <label className="action-card visual-blend">
-                <img src="/images/capture-scan.jpg" alt="" className="blend-bg" width={760} height={570} />
+                <img src={withBase('/images/capture-scan.jpg')} alt="" className="blend-bg" width={760} height={570} />
                 <span className="blend-scrim" aria-hidden="true" />
                 <span className="action-text">
                   <strong>Upload photo</strong>
@@ -271,7 +279,7 @@ export function CaptureView({
                 <input type="file" accept="image/*" hidden onChange={onFile} />
               </label>
               <button className="action-card visual-blend" onClick={() => onPage(demoPage())}>
-                <img src="/images/hero-study.jpg" alt="" className="blend-bg" width={960} height={720} />
+                <img src={withBase('/images/hero-study.jpg')} alt="" className="blend-bg" width={960} height={720} />
                 <span className="blend-scrim" aria-hidden="true" />
                 <span className="action-text">
                   <strong>Sample page</strong>

@@ -6,6 +6,7 @@ import { parseAnswer } from '../../shared/commands'
 import { haptic } from '../../shared/haptics'
 import { initQuiz, quizReducer } from './quizState'
 import { I } from '../../ui/Icons'
+import { withBase } from '../../site/base'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 const SignCamera = lazy(() => import('../../sign/SignCamera').then((m) => ({ default: m.SignCamera })))
@@ -110,7 +111,7 @@ export function QuizView({ page, onNewPage }: { page: SavedPage; onNewPage: () =
     return (
       <section className="quiz" aria-label="Quiz">
         <div className="quiz-card visual-blend-card">
-          <img src="/images/mode-tap.jpg" alt="" className="blend-bg blend-soft" width={720} height={540} />
+          <img src={withBase('/images/mode-tap.jpg')} alt="" className="blend-bg blend-soft" width={720} height={540} />
           <div className="blend-panel-scrim" aria-hidden="true" />
           <div className="blend-copy">
             <h1>No quiz found</h1>
@@ -130,7 +131,7 @@ export function QuizView({ page, onNewPage }: { page: SavedPage; onNewPage: () =
     return (
       <section className="quiz" aria-label="Quiz results">
         <div className="quiz-card result visual-blend-card">
-          <img src="/images/mode-tap.jpg" alt="" className="blend-bg blend-soft" width={720} height={540} />
+          <img src={withBase('/images/mode-tap.jpg')} alt="" className="blend-bg blend-soft" width={720} height={540} />
           <div className="blend-panel-scrim" aria-hidden="true" />
           <div className="blend-copy">
             <h1>Done</h1>

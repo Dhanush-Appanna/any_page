@@ -51,11 +51,3 @@ export async function deletePage(id: string): Promise<void> {
     await del(PREFIX + id)
   } catch {}
 }
-
-export async function countPages(): Promise<number> {
-  try {
-    return (await keys()).filter((k) => String(k).startsWith(PREFIX)).length
-  } catch {
-    return 0
-  }
-}

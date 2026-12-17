@@ -82,11 +82,6 @@ body[data-lens='welcome'] {
   color: #0f172a;
   text-decoration: none;
 }
-.choose-top-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
 .choose-skip {
   display: inline-flex;
   align-items: center;
@@ -104,22 +99,6 @@ body[data-lens='welcome'] {
 }
 .choose-skip:hover {
   background: #e0e7ff;
-}
-.choose-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 44px;
-  padding: 0 0.6rem;
-  color: #475569;
-  font-size: 0.95rem;
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: 8px;
-}
-.choose-back:hover {
-  color: #0f172a;
-  background: #f1f5f9;
 }
 .choose-main {
   max-width: 1000px;
@@ -186,12 +165,6 @@ body[data-lens='welcome'] {
 .lens-art-card[data-lens='read'] .pick-icon { background: #dbeafe; color: #1d4ed8; }
 .lens-art-card[data-lens='tap'] .pick-icon { background: #d1fae5; color: #047857; }
 .lens-art-card[data-lens='focus'] .pick-icon { background: #ede9fe; color: #6d28d9; }
-.preset-heading {
-  margin: 1.75rem 0 0.75rem;
-  font-size: 1.05rem;
-  color: #475569;
-  font-weight: 600;
-}
 .choose-grid {
   display: grid;
   gap: 0.7rem;
@@ -272,20 +245,6 @@ body[data-lens='welcome'] {
   font-size: 0.88rem;
   font-weight: 600;
 }
-.pick-blurb {
-  margin-top: 0.35rem;
-  color: #475569;
-  font-size: 0.97rem;
-  line-height: 1.5;
-}
-.pick-go {
-  flex: none;
-  align-self: center;
-  color: #94a3b8;
-}
-.pick:hover .pick-go {
-  color: #4338ca;
-}
 .choose-tools {
   display: flex;
   flex-wrap: wrap;
@@ -326,11 +285,6 @@ body[data-lens='welcome'] {
 .choose-heard {
   margin: 0.75rem 0 0;
   color: #475569;
-}
-.choose .fineprint {
-  margin: 2rem 0 0;
-  max-width: 62ch;
-  color: #64748b;
 }
 
 /* ---------- app chrome ---------- */
@@ -400,12 +354,7 @@ body[data-lens='welcome'] {
 }
 
 /* headings and labels: from shouty 800 to confident 650-700 */
-.capture-head h1 {
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
 .action-text strong,
-.no-camera-title,
 .error-title,
 .processing-step,
 .status-pill {
@@ -436,7 +385,6 @@ body[data-lens='welcome'] {
 .concept,
 .sign-panel,
 .sign-stage,
-.no-camera,
 .error-card,
 .sheet {
   border-radius: var(--r-lg);

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from './router'
 import { CONTACT_EMAIL, LAST_UPDATED, OPERATOR } from './config'
 import { SITE_NAME } from './routes'
+import { withBase } from './base'
 
 type DocKey = 'privacy' | 'terms' | 'accessibility' | 'credits'
 
@@ -16,25 +17,25 @@ const HERO: Record<DocKey, { title: string; intro: string; img: string; alt: str
   privacy: {
     title: 'Privacy',
     intro: 'No accounts, no trackers, and your pages stay on your device.',
-    img: '/images/capture-scan.jpg',
+    img: withBase('/images/capture-scan.jpg'),
     alt: 'Hands framing a textbook page',
   },
   terms: {
     title: 'Terms',
     intro: 'Simple rules for using AnyPage safely.',
-    img: '/images/lessons-books.jpg',
+    img: withBase('/images/lessons-books.jpg'),
     alt: 'School books and study icons',
   },
   accessibility: {
     title: 'Accessibility',
     intro: 'Built around WCAG 2.2 AA principles — flexible for every learner.',
-    img: '/images/calm-breathe.jpg',
+    img: withBase('/images/calm-breathe.jpg'),
     alt: 'Calm clouds and eucalyptus leaves',
   },
   credits: {
     title: 'Credits',
     intro: 'Open-source software, models, and fonts powering AnyPage.',
-    img: '/images/hero-study.jpg',
+    img: withBase('/images/hero-study.jpg'),
     alt: 'Student learning with AnyPage',
   },
 }
@@ -232,7 +233,7 @@ export function NotFoundPage() {
     <section className="doc notfound">
       <div className="container narrow">
         <div className="doc-banner centered">
-          <img src="/images/capture-scan.jpg" alt="Hands framing a page" className="blend-bg" width={760} height={570} />
+          <img src={withBase('/images/capture-scan.jpg')} alt="Hands framing a page" className="blend-bg" width={760} height={570} />
           <div className="blend-scrim" aria-hidden="true" />
           <div className="doc-banner-copy">
             <h1>Page not found</h1>

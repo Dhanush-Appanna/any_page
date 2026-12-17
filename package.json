@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "vite --configLoader runner",
     "build": "tsc --noEmit && vite build --configLoader runner",
+    "build:pages": "npm run build -- --mode github-pages",
     "build:server": "node scripts/build-server.mjs",
     "preview": "vite preview --configLoader runner",
+    "preview:pages": "npm run preview -- --mode github-pages",
     "start": "node dist-server/start.js",
     "test": "vitest run --configLoader runner",
     "assets": "node scripts/make-assets.mjs",

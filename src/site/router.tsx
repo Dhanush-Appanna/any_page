@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from 'react'
+import { stripBase, withBase } from './base'
 import { legacyHashToPath, normalizePath, parseRoute, readDeepLink, type RouteName } from './routes'
 
 /**
@@ -12,7 +13,7 @@ const NAV_EVENT = 'anypage:navigate'
 const FLAG: Record<'lessons' | 'sign', string> = { lessons: 'anypage:open-lessons', sign: 'anypage:open-sign' }
 
 /** Turns "/app?open=lessons" into the flag the app understands, and removes the query so a refresh does not repeat it. */
-export function consumeDeepLink(): void {
+function consumeDeepLink(): void {
   const link = readDeepLink(window.location.search)
   if (!link) return
   try {
@@ -28,8 +29,8 @@ export function consumeDeepLink(): void {
 /** Run once before the first render: old "#/app" links keep working, and deep links are turned into flags. */
 export function startRouter(): void {
   const legacy = legacyHashToPath(window.location.hash)
-  if (legacy) window.history.replaceState(null, '', legacy)
-  if (parseRoute(window.location.pathname) === 'app') consumeDeepLink()
+  if (legacy) window.history.replaceState(null, '', withBase(legacy))
+  if (parseRoute(stripBase(window.location.pathname)) === 'app') consumeDeepLink()
 }
 
 /** Scrolls to the element named by the URL fragment, or to the top. Smoothly within a page, instantly when arriving from another one. */
@@ -41,17 +42,13 @@ function scrollToHash(hash: string, smooth = false) {
   else window.scrollTo({ top: 0, behavior })
 }
 
-export function navigate(to: string, opts: { replace?: boolean } = {}): void {
-  const url = new URL(to, window.location.origin)
-  if (url.origin !== window.location.origin) {
-    window.location.assign(to)
-    return
-  }
+/** `to` is a page address without the base path, for example "/app?open=lessons". */
+function navigate(to: string): void {
+  const url = new URL(withBase(to), window.location.origin)
   const samePath = normalizePath(url.pathname) === normalizePath(window.location.pathname)
   const next = url.pathname + url.search + url.hash
-  if (opts.replace) window.history.replaceState(null, '', next)
-  else if (next !== window.location.pathname + window.location.search + window.location.hash) window.history.pushState(null, '', next)
-  if (parseRoute(url.pathname) === 'app') consumeDeepLink()
+  if (next !== window.location.pathname + window.location.search + window.location.hash) window.history.pushState(null, '', next)
+  if (parseRoute(stripBase(url.pathname)) === 'app') consumeDeepLink()
   window.dispatchEvent(new Event(NAV_EVENT))
   // Wait for the new page to render, then land in the right place.
   requestAnimationFrame(() => {
@@ -78,8 +75,8 @@ function subscribe(onChange: () => void) {
 const getPath = () => window.location.pathname
 
 export function useRoute(): RouteName {
-  const path = useSyncExternalStore(subscribe, getPath, () => '/')
-  return parseRoute(path)
+  const path = useSyncExternalStore(subscribe, getPath, () => withBase('/'))
+  return parseRoute(stripBase(path))
 }
 
 /** Back and forward buttons also land on the right section. */
@@ -102,5 +99,5 @@ export function Link({ to, onClick, ...rest }: LinkProps) {
     e.preventDefault()
     navigate(to)
   }
-  return <a {...rest} href={to} onClick={handle} />
+  return <a {...rest} href={withBase(to)} onClick={handle} />
 }

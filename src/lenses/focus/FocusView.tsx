@@ -15,6 +15,7 @@ import { CheckIn } from './CheckIn'
 import { alreadyCheckedIn, rememberCheckedIn, type NextId, type TweakId } from '../../shared/feelings'
 import { ParkInput, ParkedList } from '../../ui/ParkThought'
 import { I } from '../../ui/Icons'
+import { withBase } from '../../site/base'
 
 const TINTS: { id: Tint; label: string }[] = [
   { id: 'none', label: 'Plain' },
@@ -400,7 +401,7 @@ export function FocusView({ page, onNewPage, onQuiz }: { page: SavedPage; onNewP
         />
       ) : phase === 'rest' ? (
         <div className="focus-card starter visual-blend-card">
-          <img src="/images/calm-breathe.jpg" alt="" className="blend-bg blend-soft" width={720} height={540} />
+          <img src={withBase('/images/calm-breathe.jpg')} alt="" className="blend-bg blend-soft" width={720} height={540} />
           <div className="blend-panel-scrim" aria-hidden="true" />
           <div className="blend-copy">
             <h2>Saved</h2>
@@ -414,7 +415,7 @@ export function FocusView({ page, onNewPage, onQuiz }: { page: SavedPage; onNewP
         </div>
       ) : finished ? (
         <div className="focus-card finish visual-blend-card">
-          <img src="/images/mode-focus.jpg" alt="" className="blend-bg blend-soft" width={720} height={540} />
+          <img src={withBase('/images/mode-focus.jpg')} alt="" className="blend-bg blend-soft" width={720} height={540} />
           <div className="blend-panel-scrim" aria-hidden="true" />
           <div className="blend-copy">
             <h1>Done</h1>
@@ -442,7 +443,7 @@ export function FocusView({ page, onNewPage, onQuiz }: { page: SavedPage; onNewP
         </div>
       ) : phase === 'starter' ? (
         <div className="focus-card starter visual-blend-card">
-          <img src="/images/mode-focus.jpg" alt="" className="blend-bg blend-soft" width={720} height={540} />
+          <img src={withBase('/images/mode-focus.jpg')} alt="" className="blend-bg blend-soft" width={720} height={540} />
           <div className="blend-panel-scrim" aria-hidden="true" />
           <div className="blend-copy">
             <h2>{welcome ? `Resume step ${idx + 1}?` : 'Pick a pace'}</h2>
@@ -475,7 +476,7 @@ export function FocusView({ page, onNewPage, onQuiz }: { page: SavedPage; onNewP
         </div>
       ) : phase === 'checkin' ? (
         <div className="focus-card starter visual-blend-card">
-          <img src="/images/calm-breathe.jpg" alt="" className="blend-bg blend-soft" width={720} height={540} />
+          <img src={withBase('/images/calm-breathe.jpg')} alt="" className="blend-bg blend-soft" width={720} height={540} />
           <div className="blend-panel-scrim" aria-hidden="true" />
           <div className="blend-copy">
             <h2>Step done</h2>

@@ -7,6 +7,7 @@ import { useVisualAlert } from '../../ui/VisualAlert'
 import { ConceptMap } from './ConceptMap'
 import { buildTerms, highlightTerms, type TermLike } from './highlight'
 import { newLines, pageLines } from './liveClass'
+import { withBase } from '../../site/base'
 
 interface FeedItem {
   at: string
@@ -146,7 +147,7 @@ export function ReadView({ page }: { page: SavedPage }) {
 
       <article className="page-text">
         <div className="read-hero visual-blend-panel">
-          <img src="/images/mode-read.jpg" alt="" className="blend-bg" width={720} height={540} />
+          <img src={withBase('/images/mode-read.jpg')} alt="" className="blend-bg" width={720} height={540} />
           <div className="blend-panel-scrim" aria-hidden="true" />
           <div className="read-hero-text">
             {model.subject && <p className="chip">{model.subject}</p>}
