@@ -446,6 +446,10 @@ body[data-lens='welcome'] {
   .topbar-actions {
     flex: none;
   }
+  /* Leave room for the fixed tab bar, so the last button of every screen can always be reached. */
+  .app .stage {
+    padding-bottom: calc(var(--nav-h) + max(1.5rem, env(safe-area-inset-bottom)));
+  }
 }
 @media (min-width: 720px) {
   .topbar {
