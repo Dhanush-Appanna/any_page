@@ -146,7 +146,7 @@ export function SettingsPanel({ onClose, onOpenAboutMe }: { onClose: () => void;
   const ref = useRef<HTMLDivElement>(null)
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
   const [confirmClear, setConfirmClear] = useState(false)
-  const [cleared, setCleared] = useState(0)
+  const [cleared, setCleared] = useState<number | null>(null)
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null
@@ -316,7 +316,11 @@ export function SettingsPanel({ onClose, onOpenAboutMe }: { onClose: () => void;
                 Clear saved pages
               </button>
             )}
-            {cleared > 0 && <p className="row-note" role="status">Deleted {cleared} saved {cleared === 1 ? 'page' : 'pages'}.</p>}
+            {cleared !== null && (
+              <p className="row-note" role="status">
+                {cleared === 0 ? 'There were no saved pages.' : `Deleted ${cleared} saved ${cleared === 1 ? 'page' : 'pages'}.`}
+              </p>
+            )}
             <button className="btn" onClick={resetAll}>
               Reset settings
             </button>

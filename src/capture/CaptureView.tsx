@@ -276,7 +276,7 @@ export function CaptureView({
                   <strong>Upload photo</strong>
                   <small>Gallery or files</small>
                 </span>
-                <input type="file" accept="image/*" hidden onChange={onFile} />
+                <input type="file" accept="image/*" className="sr-only" onChange={onFile} />
               </label>
               <button className="action-card visual-blend" onClick={() => onPage(demoPage())}>
                 <img src={withBase('/images/hero-study.jpg')} alt="" className="blend-bg" width={960} height={720} />

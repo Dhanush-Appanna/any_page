@@ -130,7 +130,7 @@ export function ReadView({ page }: { page: SavedPage }) {
           <p className="muted">Snap board again to show new lines.</p>
           <label className="btn btn-primary">
             {busy ? 'Reading…' : 'Snap board'}
-            <input type="file" accept="image/*" capture="environment" hidden disabled={busy} onChange={snapAgain} />
+            <input type="file" accept="image/*" capture="environment" className="sr-only" disabled={busy} onChange={snapAgain} />
           </label>
           {feed.map((f, i) => (
             <div className="feed-item" key={i}>

@@ -479,3 +479,9 @@ body[data-lens='welcome'] {
   background: var(--panel-2);
   color: var(--text);
 }
+
+/* ---------- file pickers: the real input is invisible but still takes keyboard focus, so show it on its label ---------- */
+label:has(> input[type='file']:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}

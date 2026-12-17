@@ -267,8 +267,10 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
         return
       }
       setStatus('reading')
+      // Any button, gesture or question during the introduction takes over: do not jump back to the start after it.
+      const mine = ++token.current
       await say(introText(model))
-      if (!cancelled) void readFrom(0)
+      if (!cancelled && token.current === mine) void readFrom(0)
     })()
     return () => {
       cancelled = true
@@ -295,7 +297,7 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
       <div
         className={`surface status-${status}`}
         role="group"
-        aria-label="Listening surface. Swipe right for next, left for previous, double tap to pause, press and hold to ask a question."
+        aria-label="Listening surface. Swipe left for next, right for previous, double tap to pause, press and hold to ask a question."
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}

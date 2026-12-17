@@ -22,7 +22,7 @@ const STEPS = [
       ? 'Photograph a textbook, worksheet or whiteboard, or choose a lesson that is already there.'
       : 'Choose one of the built-in lessons, or open the sample page to see what happens to a photographed textbook.' },
   { icon: 'sliders', name: 'Step two', title: 'Choose how it reaches you', text: 'Hear it, read it, tap through it, or take it one step at a time. Change your mind whenever you like.' },
-  { icon: 'check', name: 'Step three', title: 'Ask and check', text: 'Ask about the page by voice, typing or finger-spelling, then try a quiz with no timer and no score to lose.' },
+  { icon: 'check', name: 'Step three', title: 'Ask and check', text: 'Ask about the page by voice, typing or finger-spelling, then try a quiz with hints and no timer.' },
 ] as const
 
 const SUPPORTS = [
