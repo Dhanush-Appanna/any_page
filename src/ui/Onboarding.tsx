@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePrefs, type Lens } from '../shared/prefs'
 import { PROFILES, type Profile } from '../shared/profiles'
-import { listen, speak, sttSupported, ttsSupported, stopSpeaking } from '../shared/speech'
+import { listen, speak, sttSupported, ttsSupported, stopSpeaking, type Listener } from '../shared/speech'
 import { chime } from '../shared/earcons'
 import { Link } from '../site/router'
 import { I, LensIcon, Logo } from './Icons'
@@ -39,7 +39,7 @@ const MODE_CARDS: { id: Lens; label: string; sub: string; img: string }[] = [
 
 const LENS_LABEL: Record<Lens, string> = { listen: 'Listen', read: 'Read', tap: 'Tap', focus: 'Focus' }
 
-export function Onboarding({ onDone }: { onDone: () => void; onOpenSign?: () => void }) {
+export function Onboarding() {
   const apply = usePrefs((s) => s.applyProfile)
   const setPrefs = usePrefs((s) => s.set)
   const [more, setMore] = useState(false)
@@ -47,26 +47,36 @@ export function Onboarding({ onDone }: { onDone: () => void; onOpenSign?: () => 
   const [heard, setHeard] = useState('')
   const [reading, setReading] = useState(false)
 
-  useEffect(() => () => stopSpeaking(), [])
+  const listener = useRef<Listener | null>(null)
+  useEffect(
+    () => () => {
+      stopSpeaking()
+      listener.current?.stop()
+      listener.current = null
+    },
+    [],
+  )
 
   const choose = (p: Profile) => {
     stopSpeaking()
     apply(p.id, p.lens, p.settings)
-    onDone()
   }
 
   const pickLens = (lens: Lens) => {
     stopSpeaking()
     setPrefs({ lens, profile: null })
-    onDone()
   }
 
   async function sayIt() {
+    if (listener.current) return listener.current.stop()
     stopSpeaking()
     chime.listening()
     setListening(true)
     const l = listen()
+    listener.current = l
     const text = await l.result
+    if (listener.current !== l) return // a button was pressed instead
+    listener.current = null
     setListening(false)
     setHeard(text)
     const p = profileFromSpeech(text)

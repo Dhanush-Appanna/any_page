@@ -111,7 +111,7 @@ export function createAppServer(opts: ServerOptions): http.Server {
 
   async function api(req: IncomingMessage, res: ServerResponse, pathname: string) {
     const name = pathname.slice('/api/'.length) as ApiRoute
-    if (!(name in API_METHOD)) return sendJson(req, res, 404, { error: 'Not found.' })
+    if (!Object.hasOwn(API_METHOD, name)) return sendJson(req, res, 404, { error: 'Not found.' })
     const want = API_METHOD[name]
     if (req.method === 'OPTIONS') return send(req, res, 204, '', corsHeaders(req.headers.origin, opts.env.ALLOWED_ORIGINS))
     if (req.method !== want) return sendJson(req, res, 405, { error: `${want} only.` }, { Allow: want })

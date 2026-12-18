@@ -3,6 +3,7 @@ import type { SavedPage } from '../../core/cache'
 import { askOffline, askPage } from '../../core/client'
 import { chunkEasyRead, chunkPage, estimateMinutes, nextPreview, splitSentences } from '../../core/chunker'
 import { overwhelmContext } from '../../ui/overwhelm'
+import { isDialogOpen } from '../../shared/dialog'
 import { usePrefs, type Tint } from '../../shared/prefs'
 import { speak, stopSpeaking, ttsSupported } from '../../shared/speech'
 import { haptic } from '../../shared/haptics'
@@ -37,7 +38,7 @@ export function FocusView({ page, onNewPage, onQuiz }: { page: SavedPage; onNewP
   const setPrefs = usePrefs((s) => s.set)
 
   const chunks = useMemo(() => (easyRead ? chunkEasyRead(model) : chunkPage(model, { sentencesPerStep: stepSize })), [model, easyRead, stepSize])
-  const [done, setDone] = useState<Set<string>>(() => new Set(loadDone(page.id, easyRead)))
+  const [done, setDone] = useState<Set<string>>(() => new Set(loadDone(page.id, easyRead, stepSize)))
   const [idx, setIdx] = useState(() => resumeIndex(chunks, done))
   const [phase, setPhase] = useState<Phase>(() => (checkIn && !alreadyCheckedIn() ? 'feel' : taskStarter ? 'starter' : 'working'))
   const [goal, setGoal] = useState<number | null>(null) // step number at which to offer a no-pressure check-in
@@ -81,8 +82,8 @@ export function FocusView({ page, onNewPage, onQuiz }: { page: SavedPage; onNewP
     setOpenTerm(null)
   }, [idx, easyRead])
   useEffect(() => {
-    setDone(new Set(loadDone(page.id, easyRead)))
-  }, [page.id, easyRead])
+    setDone(new Set(loadDone(page.id, easyRead, stepSize)))
+  }, [page.id, easyRead, stepSize])
   // When the steps are re-cut (Easy Read, sentences per step, "Make everything simpler" or putting it back),
   // keep the student roughly where they were instead of sending them back to step 1.
   const lastLen = useRef(chunks.length)
@@ -114,9 +115,9 @@ export function FocusView({ page, onNewPage, onQuiz }: { page: SavedPage; onNewP
   const persist = useCallback(
     (next: Set<string>) => {
       setDone(next)
-      saveDone(page.id, easyRead, [...next])
+      saveDone(page.id, easyRead, [...next], stepSize)
     },
-    [page.id, easyRead],
+    [page.id, easyRead, stepSize],
   )
 
   const markDoneAndNext = useCallback(() => {
@@ -141,7 +142,7 @@ export function FocusView({ page, onNewPage, onQuiz }: { page: SavedPage; onNewP
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (['INPUT', 'SELECT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)) return
-      if (!working) return
+      if (!working || isDialogOpen() || e.ctrlKey || e.metaKey || e.altKey) return
       if (e.key === 'ArrowLeft') back()
       else if (e.key === 'ArrowRight' && !finished) setIdx((i) => Math.min(chunks.length, i + 1))
       else if (e.key === 'Enter' && !finished && (e.target as HTMLElement).tagName !== 'BUTTON') markDoneAndNext()
@@ -289,7 +290,7 @@ export function FocusView({ page, onNewPage, onQuiz }: { page: SavedPage; onNewP
             <button className="btn" onClick={() => setPrefs({ textScale: Math.max(0.85, +(textScale - 0.15).toFixed(2)) })} aria-label="Smaller text">
               A−
             </button>
-            <button className="btn" onClick={() => setPrefs({ textScale: Math.min(1.9, +(textScale + 0.15).toFixed(2)) })} aria-label="Bigger text">
+            <button className="btn" onClick={() => setPrefs({ textScale: Math.min(1.75, +(textScale + 0.15).toFixed(2)) })} aria-label="Bigger text">
               A+
             </button>
             <button className="btn" aria-pressed={ruler} onClick={() => setPrefs({ ruler: !ruler })}>

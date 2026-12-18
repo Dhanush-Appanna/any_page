@@ -75,7 +75,7 @@ npm start              # http://localhost:8080
 ## 5. What has been checked
 
 Checked on this machine:
-- 381 automated tests, including the production server (pages, 404s, redirects, security headers, caching, compression, path traversal, API errors, rate limiting) and a check that `vercel.json` matches the server's headers and page list.
+- 391 automated tests, including the production server (pages, 404s, redirects, security headers, caching, compression, path traversal, API errors, rate limiting) and a check that `vercel.json` matches the server's headers and page list.
 - The production build running under the strict Content-Security-Policy: pages, a lesson in every mode, deep links, and the hand-tracking engine starting (WebAssembly) with no policy violations.
 - A real photo analysed end to end through the production server.
 - Automated accessibility checks (axe-core, WCAG 2.2 AA rules plus best practice) on every page and the main app screens, in normal and Calm mode, with no failures. Axe cannot judge text over gradients, so those few places were checked by hand.

@@ -1,3 +1,4 @@
+import { useDialog } from '../shared/dialog'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { usePrefs, type PrefsData, type Tint } from '../shared/prefs'
 import { PROFILES, profileById } from '../shared/profiles'
@@ -148,16 +149,7 @@ export function SettingsPanel({ onClose, onOpenAboutMe }: { onClose: () => void;
   const [confirmClear, setConfirmClear] = useState(false)
   const [cleared, setCleared] = useState<number | null>(null)
 
-  useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null
-    ref.current?.focus()
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      previous?.focus()
-    }
-  }, [onClose])
+  useDialog(ref, onClose)
 
   useEffect(() => {
     if (!ttsSupported) return

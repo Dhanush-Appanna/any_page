@@ -5,7 +5,7 @@ import { BAND_LABEL, LESSONS, SUBJECTS, filterLessons, lessonToPage, type Band }
 const BANDS = Object.keys(BAND_LABEL) as Band[]
 
 /** Inline lesson browser inside CaptureView — no extra page transition or Back button needed. */
-export function LessonLibrary({ onOpen }: { onOpen: (p: SavedPage) => void; onClose?: () => void }) {
+export function LessonLibrary({ onOpen }: { onOpen: (p: SavedPage) => void }) {
   const [subject, setSubject] = useState<string | null>(null)
   const [band, setBand] = useState<Band | null>(null)
   const [query, setQuery] = useState('')

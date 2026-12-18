@@ -36,7 +36,12 @@ export function startRouter(): void {
 /** Scrolls to the element named by the URL fragment, or to the top. Smoothly within a page, instantly when arriving from another one. */
 function scrollToHash(hash: string, smooth = false) {
   const behavior: ScrollBehavior = smooth ? 'smooth' : 'instant'
-  const id = decodeURIComponent(hash.replace(/^#/, ''))
+  let id = hash.replace(/^#/, '')
+  try {
+    id = decodeURIComponent(id)
+  } catch {
+    /* a broken address such as "#%": use it as it is */
+  }
   const el = id ? document.getElementById(id) : null
   if (el) el.scrollIntoView({ behavior })
   else window.scrollTo({ top: 0, behavior })

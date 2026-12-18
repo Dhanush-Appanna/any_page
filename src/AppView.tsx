@@ -107,7 +107,7 @@ export default function AppView() {
     setAboutOpen(true)
   }, [])
 
-  if (!lens) return <Onboarding onDone={() => undefined} onOpenSign={openSign} />
+  if (!lens) return <Onboarding />
 
   return (
     <div className="app" data-lens={lens}>

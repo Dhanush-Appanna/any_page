@@ -67,6 +67,9 @@ export async function speak(text: string, opts: SpeakOptions = {}): Promise<bool
   return myGen === gen
 }
 
+/** Changes every time something starts speaking or speech is stopped. Compare two readings to see if anything happened in between. */
+export const speechGeneration = () => gen
+
 export function stopSpeaking() {
   gen++
   if (ttsSupported) speechSynthesis.cancel()

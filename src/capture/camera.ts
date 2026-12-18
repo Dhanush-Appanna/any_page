@@ -6,7 +6,9 @@ export async function openCamera(): Promise<MediaStream> {
       video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
       audio: false,
     })
-  } catch {
+  } catch (e) {
+    // Refused: do not ask a second time.
+    if ((e as { name?: string })?.name === 'NotAllowedError') throw e
     return await navigator.mediaDevices.getUserMedia({ video: true, audio: false })
   }
 }

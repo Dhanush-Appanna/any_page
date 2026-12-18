@@ -3,8 +3,9 @@ import type { SavedPage } from '../../core/cache'
 import { spokenText } from '../../core/pageModel'
 import { askOffline, askPage } from '../../core/client'
 import { layoutFigure } from '../../core/layout'
+import { isDialogOpen } from '../../shared/dialog'
 import { usePrefs } from '../../shared/prefs'
-import { listen, speak, stopSpeaking, sttSupported, type Listener } from '../../shared/speech'
+import { listen, speak, speechGeneration, stopSpeaking, sttSupported, type Listener } from '../../shared/speech'
 import { parseCommand, type Command } from '../../shared/commands'
 import { chime, playSequence } from '../../shared/earcons'
 import { haptic } from '../../shared/haptics'
@@ -42,9 +43,22 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
 
   const say = useCallback((text: string) => speak(text, { rate: rateRef.current, lang }), [lang])
 
+  /** Stops listening and forgets what was being said, because the student chose something else (or left). */
+  const dropListener = useCallback(() => {
+    const l = listener.current
+    listener.current = null
+    talking.current = false
+    l?.stop()
+  }, [])
+
   const readFrom = useCallback(
     async (from: number) => {
+      dropListener()
       const mine = ++token.current
+      // Speech stopped from outside (Pause, the sign camera): stay where we are, and let the button say Play.
+      const interrupted = () => {
+        if (token.current === mine) setStatus('paused')
+      }
       setStatus('reading')
       for (let i = Math.max(0, from); i < blocks.length; i++) {
         if (token.current !== mine) return
@@ -55,13 +69,18 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
           const fig = model.figures.find((f) => f.id === b.figureId) ?? model.figures[0]
           if (fig) {
             playSequence(layoutFigure(fig).map((p) => ({ x: p.x, y: p.y })))
+            const before = speechGeneration()
             await new Promise((r) => setTimeout(r, 400 + fig.nodes.length * 320))
             if (token.current !== mine) return
+            if (speechGeneration() !== before) return interrupted()
           }
         }
         const finished = await say(announce(b, model, i, blocks.length))
-        if (!finished || token.current !== mine) return
+        if (token.current !== mine) return
+        if (!finished) return interrupted()
+        const before = speechGeneration()
         await new Promise((r) => setTimeout(r, 250))
+        if (token.current === mine && speechGeneration() !== before) return interrupted()
       }
       if (token.current === mine) {
         chime.done()
@@ -69,20 +88,22 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
         await say('That is the end of the page. Hold the screen to ask a question, or say new page to scan another.')
       }
     },
-    [blocks, model, say],
+    [blocks, dropListener, model, say],
   )
 
   const stopReading = useCallback(() => {
+    dropListener()
     token.current++
     stopSpeaking()
-  }, [])
+  }, [dropListener])
 
   const speakOnce = useCallback(
     async (text: string) => {
       stopReading()
+      const mine = token.current
       setStatus('reading')
       await say(text)
-      setStatus('idle')
+      if (token.current === mine) setStatus('idle')
     },
     [say, stopReading],
   )
@@ -101,6 +122,7 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
   const ask = useCallback(
     async (question: string) => {
       stopReading()
+      const mine = token.current
       setStatus('thinking')
       setAnswer('')
       let reply: string
@@ -109,11 +131,12 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
       } catch {
         reply = askOffline(model, question)
       }
+      if (token.current !== mine) return // the student moved on while the AI was thinking
       setAnswer(reply)
       chime.done()
       setStatus('reading')
       await say(reply)
-      setStatus('idle')
+      if (token.current === mine) setStatus('idle')
     },
     [model, say, stopReading],
   )
@@ -167,7 +190,8 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
   const finishListening = useCallback(
     async (l: Listener) => {
       const text = await l.result
-      if (listener.current === l) listener.current = null
+      if (listener.current !== l) return
+      listener.current = null
       talking.current = false
       if (!text) {
         setStatus((s) => (s === 'listening' ? 'idle' : s))
@@ -190,8 +214,8 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
       void speakOnce('Voice questions are not supported in this browser. Use the text box at the bottom.')
       return
     }
-    talking.current = true
     stopReading()
+    talking.current = true
     haptic.gentle()
     chime.listening()
     setStatus('listening')
@@ -218,7 +242,7 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
     if (talking.current) return endTalking()
     const dx = e.clientX - start.current.x
     const dy = e.clientY - start.current.y
-    if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy)) return step(dx < 0 ? 1 : -1)
+    if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy)) return step(dx > 0 ? 1 : -1) // same direction as screen readers: right is next
     if (dy > SWIPE_PX * 1.2) return void readFrom(idxRef.current)
     const now = Date.now()
     if (now - lastTap.current < 350) {
@@ -237,6 +261,7 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
   // Keyboard equivalents.
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
+      if (isDialogOpen() || e.ctrlKey || e.metaKey || e.altKey) return
       if ((e.target as HTMLElement).tagName === 'INPUT' || (e.target as HTMLElement).tagName === 'SELECT') return
       if (e.key === 'ArrowRight') step(1)
       else if (e.key === 'ArrowLeft') step(-1)
@@ -269,14 +294,14 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
       setStatus('reading')
       // Any button, gesture or question during the introduction takes over: do not jump back to the start after it.
       const mine = ++token.current
-      await say(introText(model))
-      if (!cancelled && token.current === mine) void readFrom(0)
+      const finished = await say(introText(model))
+      if (cancelled || token.current !== mine) return
+      if (finished) void readFrom(0)
+      else setStatus('paused')
     })()
     return () => {
       cancelled = true
-      token.current++
-      listener.current?.stop()
-      stopSpeaking()
+      stopReading()
       window.clearTimeout(holdTimer.current)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -297,7 +322,7 @@ export function ListenView({ page, onNewPage }: { page: SavedPage; onNewPage: ()
       <div
         className={`surface status-${status}`}
         role="group"
-        aria-label="Listening surface. Swipe left for next, right for previous, double tap to pause, press and hold to ask a question."
+        aria-label="Listening surface. Swipe right for next, left for previous, double tap to pause, press and hold to ask a question."
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}

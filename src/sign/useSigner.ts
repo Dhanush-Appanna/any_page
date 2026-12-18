@@ -48,11 +48,16 @@ export function useSigner(opts: SignerOptions) {
       try {
         if (!navigator.mediaDevices?.getUserMedia) throw new Error('This browser has no camera access.')
         const [model, tracker] = await Promise.all([loadSignModel(), loadHandTracker()])
+        if (cancelled) return
         stream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
           audio: false,
         })
-        if (cancelled) return
+        if (cancelled) {
+          // Closed while the camera was starting: the clean-up below ran too early to know about it, so switch it off here.
+          stream.getTracks().forEach((t) => t.stop())
+          return
+        }
         const video = videoRef.current!
         video.srcObject = stream
         await video.play()

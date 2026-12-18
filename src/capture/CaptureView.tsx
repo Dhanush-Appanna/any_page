@@ -87,11 +87,14 @@ export function CaptureView({
           void speak(`Sorry. ${msg} Tap anywhere on the screen to try again.`, { lang })
         }
       } finally {
-        busyRef.current = false
+        if (mine === runToken.current) busyRef.current = false
       }
     },
     [isListen, lang, onPage],
   )
+
+  // Leaving this screen while a photo is being read: ignore the answer when it arrives.
+  useEffect(() => () => void runToken.current++, [])
 
   // Camera + framing coach loop (only active on the Scan tab).
   useEffect(() => {
@@ -109,13 +112,16 @@ export function CaptureView({
         const stream = await openCamera()
         if (cancelled || busyRef.current) return stopCamera(stream)
         streamRef.current = stream
-        const v = videoRef.current!
+        const v = videoRef.current
+        if (!v) return stopCamera(stream)
         v.srcObject = stream
         await v.play().catch(() => undefined)
+        if (cancelled) return
         setCamError('')
         if (isListen)
           void speak('Point the camera at your page. I will guide you and take the photo by myself.', { lang }).then(() => (lastSpokenAt = Date.now()))
       } catch {
+        if (cancelled) return
         setCamError('Camera unavailable')
         if (isListen) void speak('The camera is not available. Tap the screen, then choose a photo or the demo page.', { lang })
         return

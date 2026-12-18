@@ -1,3 +1,4 @@
+import { useDialog } from '../shared/dialog'
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import type { PageModel } from '../core/pageModel'
 
@@ -7,16 +8,7 @@ const SignPanel = lazy(() => import('../sign/SignPanel'))
 export function SignDialog({ model, onClose }: { model?: PageModel; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null
-    ref.current?.focus()
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      previous?.focus()
-    }
-  }, [onClose])
+  useDialog(ref, onClose)
 
   return (
     <div className="dialog-backdrop" onClick={onClose}>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useDialog } from '../shared/dialog'
 import { usePrefs } from '../shared/prefs'
 import { stopSpeaking } from '../shared/speech'
 import { overwhelmContext, simplerPatch } from './overwhelm'
@@ -93,17 +94,8 @@ export function OverwhelmedSheet({ onClose }: { onClose: () => void }) {
   const [stage, setStage] = useState<'rest' | 'options'>('rest')
   const ref = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    stopSpeaking()
-    const previous = document.activeElement as HTMLElement | null
-    ref.current?.focus()
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      previous?.focus()
-    }
-  }, [onClose])
+  useDialog(ref, onClose)
+  useEffect(() => stopSpeaking(), [])
 
   function simplify() {
     const { patch, undo: back } = simplerPatch(usePrefs.getState())

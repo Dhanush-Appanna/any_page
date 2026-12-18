@@ -1,3 +1,4 @@
+import { useDialog } from '../shared/dialog'
 import { useEffect, useId, useRef, useState } from 'react'
 import { usePrefs } from '../shared/prefs'
 import {
@@ -70,16 +71,7 @@ export function AboutMeDialog({ onClose }: { onClose: () => void }) {
   const goodId = useId()
   const extraId = useId()
 
-  useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null
-    ref.current?.focus()
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      previous?.focus()
-    }
-  }, [onClose])
+  useDialog(ref, onClose)
 
   const update = (patch: Partial<AboutMe>) => {
     const next = { ...a, ...patch }

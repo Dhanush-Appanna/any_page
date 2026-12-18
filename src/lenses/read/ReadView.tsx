@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { SavedPage } from '../../core/cache'
-import type { Block } from '../../core/pageModel'
+import { stripBullet, type Block } from '../../core/pageModel'
 import { processPhoto } from '../../core/pipeline'
 import { usePrefs } from '../../shared/prefs'
+import { useDialog } from '../../shared/dialog'
 import { useVisualAlert } from '../../ui/VisualAlert'
 import { ConceptMap } from './ConceptMap'
 import { buildTerms, highlightTerms, type TermLike } from './highlight'
@@ -79,7 +80,7 @@ export function ReadView({ page }: { page: SavedPage }) {
         return (
           <ul key={b.id}>
             {b.text.split('\n').map((li, i) => (
-              <li key={i}>{renderText(li.replace(/^[•\-\d.\s]+/, ''))}</li>
+              <li key={i}>{renderText(stripBullet(li))}</li>
             ))}
           </ul>
         )
@@ -112,7 +113,7 @@ export function ReadView({ page }: { page: SavedPage }) {
         <button className="btn" onClick={() => setPrefs({ textScale: Math.max(0.85, +(textScale - 0.15).toFixed(2)) })} aria-label="Smaller text">
           A−
         </button>
-        <button className="btn" onClick={() => setPrefs({ textScale: Math.min(1.9, +(textScale + 0.15).toFixed(2)) })} aria-label="Bigger text">
+        <button className="btn" onClick={() => setPrefs({ textScale: Math.min(1.75, +(textScale + 0.15).toFixed(2)) })} aria-label="Bigger text">
           A+
         </button>
         <button className="btn" aria-pressed={plainLanguage} onClick={() => setPrefs({ plainLanguage: !plainLanguage })}>
@@ -199,17 +200,23 @@ export function ReadView({ page }: { page: SavedPage }) {
         )}
       </article>
 
-      {term && (
-        <div className="sheet-backdrop" onClick={() => setTerm(null)}>
-          <div className="sheet" role="dialog" aria-modal="true" aria-label={`Meaning of ${term.term}`} onClick={(e) => e.stopPropagation()}>
-            <h2>{term.figurative ? `Not literal: “${term.term}”` : term.term}</h2>
-            <p>{term.definition}</p>
-            <button className="btn btn-primary" onClick={() => setTerm(null)} autoFocus>
-              Got it
-            </button>
-          </div>
-        </div>
-      )}
+      {term && <TermSheet term={term} onClose={() => setTerm(null)} />}
     </section>
+  )
+}
+
+function TermSheet({ term, onClose }: { term: TermLike; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useDialog(ref, onClose)
+  return (
+    <div className="sheet-backdrop" onClick={onClose}>
+      <div ref={ref} className="sheet" role="dialog" aria-modal="true" aria-label={`Meaning of ${term.term}`} tabIndex={-1} onClick={(e) => e.stopPropagation()}>
+        <h2>{term.figurative ? `Not literal: “${term.term}”` : term.term}</h2>
+        <p>{term.definition}</p>
+        <button className="btn btn-primary" onClick={onClose} data-autofocus>
+          Got it
+        </button>
+      </div>
+    </div>
   )
 }

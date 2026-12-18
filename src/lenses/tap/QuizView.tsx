@@ -1,7 +1,8 @@
-import { lazy, Suspense, useCallback, useEffect, useReducer, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import type { SavedPage } from '../../core/cache'
+import { isDialogOpen } from '../../shared/dialog'
 import { usePrefs } from '../../shared/prefs'
-import { listen, speak, stopSpeaking, sttSupported } from '../../shared/speech'
+import { listen, speak, stopSpeaking, sttSupported, type Listener } from '../../shared/speech'
 import { parseAnswer } from '../../shared/commands'
 import { haptic } from '../../shared/haptics'
 import { initQuiz, quizReducer } from './quizState'
@@ -70,6 +71,8 @@ export function QuizView({ page, onNewPage }: { page: SavedPage; onNewPage: () =
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement
+      // Ctrl+C is "copy", not answer C; and a dialog on top has the keyboard.
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || isDialogOpen()) return
       if (!q || ['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName)) return
       const k = e.key.toLowerCase()
       const digit = '1234'.indexOf(k)
@@ -93,11 +96,32 @@ export function QuizView({ page, onNewPage }: { page: SavedPage; onNewPage: () =
 
   useEffect(() => () => stopSpeaking(), [])
 
+  // In scan mode, never leave the highlight on an answer that has just been crossed out.
+  useEffect(() => {
+    if (scan && !s.settled && s.wrong.includes(focus)) nextFocus()
+  }, [scan, s.settled, s.wrong, focus, nextFocus])
+
+  // A spoken answer belongs to the question it was asked for: moving on (or leaving) stops listening.
+  const listener = useRef<Listener | null>(null)
+  useEffect(
+    () => () => {
+      listener.current?.stop()
+      listener.current = null
+      setListening(false)
+    },
+    [s.pos, s.settled],
+  )
+
   async function voiceAnswer() {
     if (!q || s.settled) return
+    stopSpeaking() // or the microphone would hear the question being read out
     setListening(true)
     setHeard('')
-    const text = await listen(lang).result
+    const l = listen(lang)
+    listener.current = l
+    const text = await l.result
+    if (listener.current !== l) return
+    listener.current = null
     setListening(false)
     if (!text) return setHeard("I didn't hear anything. Try again, or tap an answer.")
     const idx = parseAnswer(text, q.options)

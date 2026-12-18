@@ -1,4 +1,4 @@
-import { spokenText, type PageModel } from './pageModel'
+import { spokenText, stripBullet, type PageModel } from './pageModel'
 
 /** One small, self-contained step of a page (Focus lens). */
 export interface Chunk {
@@ -61,7 +61,7 @@ export function chunkPage(model: PageModel, opts: { sentencesPerStep?: number } 
     } else if (b.type === 'equation') {
       push({ kind: 'equation', text: b.text, spoken: b.spoken || b.text })
     } else if (b.type === 'list') {
-      const items = b.text.split('\n').map((i) => i.replace(/^[•\-\d.\s]+/, '').trim()).filter(Boolean)
+      const items = b.text.split('\n').map((i) => stripBullet(i)).filter(Boolean)
       for (let i = 0; i < items.length; i += LIST_ITEMS) {
         const group = items.slice(i, i + LIST_ITEMS)
         push({ kind: 'list', text: group.join('\n'), spoken: group.join('. ') + '.' })

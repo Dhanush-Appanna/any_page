@@ -116,3 +116,8 @@ export function spokenText(block: Block, model: PageModel): string {
   }
   return block.spoken || block.text
 }
+
+/** Removes a printed bullet or item number ("• ", "- ", "2. ", "3) ") but keeps numbers that are part of the text ("1947: Independence", "3/4 is a fraction", "-5 is negative"). */
+export function stripBullet(line: string): string {
+  return line.trim().replace(/^(?:[•·▪◦*]\s*|[-–—]\s+|\d{1,2}[.)]\s+)/, '').trim()
+}
